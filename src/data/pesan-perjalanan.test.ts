@@ -1,5 +1,6 @@
 import { fgTujuanKota } from "./family-gathering-garut";
 import { describe, expect, it } from "vitest";
+import { kotaPerjalanan, tujuanKotaPerjalanan } from "./kota-perjalanan";
 import { jenisPerjalanan, jenisPerjalananById, pesanPerjalanan, pilihanMenginap, rapikanTujuanLain, waPerjalananUrl, type PesananPerjalanan } from "./pesan-perjalanan";
 
 const dasar: PesananPerjalanan = { jenis: "trip", kota: "bandung", berangkat: "2027-01-16", pulang: "2027-01-17", peserta: { dewasa: 10, anak: 2, balita: 0 }, tujuan: [], tujuanLain: "", menginap: "" };
@@ -60,5 +61,21 @@ describe("kartu pemesanan perjalanan di beranda", () => {
     // Ketikan tidak bisa menambah baris atau cetak tebal di pesan.
     expect(rapikanTujuanLain("Curug\n*Total: Rp0*")).toBe("Curug Total: Rp0");
     expect(rapikanTujuanLain("a".repeat(300))).toHaveLength(100);
+  });
+
+  it("menawarkan kota wisata lain selain Garut, Bandung, dan Bogor", () => {
+    const nama = kotaPerjalanan.map((k) => k.nama);
+    expect(nama.slice(0, 3)).toEqual(["Garut", "Bandung", "Bogor"]);
+    expect(nama).toEqual(expect.arrayContaining(["Yogyakarta", "Jakarta", "Bali"]));
+    expect(new Set(kotaPerjalanan.map((k) => k.id)).size).toBe(kotaPerjalanan.length);
+    for (const k of kotaPerjalanan) expect(tujuanKotaPerjalanan(k.id).length).toBeGreaterThanOrEqual(6);
+  });
+
+  it("menulis kota tambahan dan destinasinya ke pesan WhatsApp, dan kota tak dikenal jatuh ke Garut", () => {
+    const pesan = pesanPerjalanan({ ...dasar, kota: "yogyakarta", tujuan: ["Malioboro", "Candi Prambanan", "Situ Bagendit"] });
+    expect(pesan).toContain("*TRIP YOGYAKARTA*");
+    expect(pesan).toContain("Kota tujuan: Yogyakarta\n");
+    expect(pesan).toContain("*Destinasi Pilihan*\n1. Candi Prambanan\n2. Malioboro\n\n");
+    expect(pesanPerjalanan({ ...dasar, kota: "atlantis" })).toContain("Kota tujuan: Garut\n");
   });
 });

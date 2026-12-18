@@ -2,15 +2,24 @@ import { useState } from "react";
 import { WeddingStageScene } from "@/components/wedding-stage-scene";
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { WeddingConceptStudio } from "@/components/wedding-concept-studio";
 import { Heart, Check, ArrowRight, Users, Music, Plus, Minus, Flower2, Gem, PartyPopper, HeartHandshake } from "lucide-react";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { WCC_PACKAGES, WCC_ADDONS, WCC_TRANSPORT_NOTE } from "@/data/wedding-content-creator";
 import { weddingPackages, weddingAdatOptions, weddingTotal, weddingRupiah, weddingVendorNote, weddingAdatNote } from "@/data/wedding-packages";
 import { weddingAdvantages } from "@/data/wedding-advantages";
+import adatLengser from "@/assets/wedding-adat/penari-lengser-pelaminan.webp";
+import adatAmbu from "@/assets/wedding-adat/ambu-menari-di-depan-tamu.webp";
+import adatPayung from "@/assets/wedding-adat/penari-payung-pelaminan.webp";
 
 const serif = "font-[family-name:var(--font-wed-serif)]";
 const hand = "font-[family-name:var(--font-wed-hand)]";
+
+// Foto upacara adat kiriman pemilik; berkasnya disimpan di repo.
+const fotoAdat = [
+  { src: adatLengser, alt: "Empat penari bermahkota perak bersama Lengser dan dua pengiring berbusana marun di depan pelaminan bunga", w: 1400, h: 933, pos: "object-[center_40%]" },
+  { src: adatAmbu, alt: "Ambu berkebaya hitam menari jenaka di depan para tamu undangan", w: 1400, h: 933, pos: "object-[60%_center]" },
+  { src: adatPayung, alt: "Empat penari berkebaya marun dan seorang pembawa payung putih berdiri di depan pelaminan", w: 1400, h: 788, pos: "object-center" },
+];
 
 const faqs = [
   { q: "Apakah dekorasi, catering, dan MUA sudah termasuk?", a: weddingVendorNote },
@@ -174,6 +183,13 @@ export default function WeddingOrganizerPage() {
           <div className="mx-auto max-w-5xl">
             <Head eyebrow="Vendor Rekanan · Adat Sunda" title="Pilihan untuk hari istimewa" note="ada tarif spesial lho" />
             <p className="mb-7 text-sm leading-relaxed text-wed-ink/70">Dua format pertunjukan adat dengan tarif spesial untuk klien Wedding Organizer Nempo.</p>
+            <ul aria-label="Foto upacara adat Sunda" className="mb-9 grid grid-cols-2 gap-3 md:grid-cols-3">
+              {fotoAdat.map((f, i) => (
+                <li key={f.src} className={`overflow-hidden rounded-3xl bg-wed-blush ${i === 0 ? "col-span-2 md:col-span-1" : ""}`}>
+                  <img src={f.src} alt={f.alt} loading="lazy" decoding="async" width={f.w} height={f.h} className={`h-full w-full object-cover ${i === 0 ? "aspect-[3/2] md:aspect-[4/3]" : "aspect-[4/3]"} ${f.pos}`} />
+                </li>
+              ))}
+            </ul>
             <div className="grid gap-6 md:grid-cols-2">
               {weddingAdatOptions.map(option => (
                 <article key={option.name} className="wed-card-pop relative rounded-3xl border-2 border-dashed border-wed-gold/50 bg-wed-blush/50 p-6">
@@ -269,9 +285,6 @@ export default function WeddingOrganizerPage() {
           </div>
           <p className="mt-4 text-xs leading-relaxed text-wed-ink/70">Biaya WO mencakup manajemen; vendor independen tidak termasuk kecuali disepakati terpisah. Tarif adat dan total akhir perlu dikonfirmasi kembali sesuai ketersediaan, jadwal, durasi, transportasi, serta kebutuhan teknis.</p>
         </section>
-
-        {/* ── STUDIO KONSEP: dekor, baju, makeup ── */}
-        <WeddingConceptStudio />
 
         {/* ── FAQ ── */}
         <section className="mx-auto max-w-5xl px-6 pb-12">

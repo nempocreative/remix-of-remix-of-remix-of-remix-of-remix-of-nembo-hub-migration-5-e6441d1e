@@ -10,6 +10,10 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [x] 18 Des 2026: Hapus "tone warna" di halaman Wedding Organizer.
+- [x] 18 Des 2026: Lengkapi lokasi wisata tiap kota di kartu pemesanan.
+- [x] 18 Des 2026: Tiga foto kiriman pemilik dipasang di bagian upacara adat halaman Wedding Organizer.
+- [x] 18 Des 2026: Kartu pemesanan beranda: tambah kota wisata lain (Jogja, Jakarta, dan kota terkenal lainnya).
 - [x] 18 Des 2026: Nama komunitas diganti menjadi "Nempo Community × Kala Muda" di semua tempat; nama menu cukup "Community".
 - [x] 18 Des 2026: Kartu promo "Layanan Pertama" di beranda: bukan diskon 50%, ganti "akan ada potongan harga menarik".
 - [x] 18 Des 2026: Pesan WhatsApp dari form Family Gathering, City Tour, dan Trip disusun rapi.

@@ -1,6 +1,7 @@
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { susunPesanWa } from "@/lib/wa-message";
-import { familyGathering, fgKota, fgLama, fgTeksPeserta, fgTujuanKota, tanggalPanjang, type FgKota, type FgPeserta } from "./family-gathering-garut";
+import { familyGathering, fgLama, fgTeksPeserta, tanggalPanjang, type FgPeserta } from "./family-gathering-garut";
+import { kotaPerjalananById, tujuanKotaPerjalanan } from "./kota-perjalanan";
 
 /**
  * Jenis perjalanan yang bisa dipesan langsung dari kartu di beranda.
@@ -16,8 +17,8 @@ export type JenisPerjalanan = (typeof jenisPerjalanan)[number];
 /** Tempat menginap yang bisa dipilih; kosong berarti minta rekomendasi. */
 export const pilihanMenginap = ["Hotel", "Vila", "Homestay"] as const;
 
-/** `tujuan`: destinasi dari daftar kota itu, boleh lebih dari satu. `tujuanLain`: destinasi yang diketik sendiri karena tidak ada di daftar. Keduanya kosong berarti minta rekomendasi. `menginap`: salah satu `pilihanMenginap` atau kosong. */
-export type PesananPerjalanan = { jenis: JenisPerjalanan["id"]; kota: FgKota["id"]; berangkat: string; pulang: string; peserta: FgPeserta; tujuan: readonly string[]; tujuanLain: string; menginap: string };
+/** `kota`: id dari `kotaPerjalanan`. `tujuan`: destinasi dari daftar kota itu, boleh lebih dari satu. `tujuanLain`: destinasi yang diketik sendiri karena tidak ada di daftar. Keduanya kosong berarti minta rekomendasi. `menginap`: salah satu `pilihanMenginap` atau kosong. */
+export type PesananPerjalanan = { jenis: JenisPerjalanan["id"]; kota: string; berangkat: string; pulang: string; peserta: FgPeserta; tujuan: readonly string[]; tujuanLain: string; menginap: string };
 
 /** Destinasi ketikan pengunjung: satu baris, paling banyak 100 huruf, tanpa tanda format WhatsApp. */
 export const rapikanTujuanLain = (s: string) => s.replace(/[*_~`]/g, "").replace(/\s+/g, " ").trim().slice(0, 100).trim();
@@ -25,7 +26,7 @@ export const rapikanTujuanLain = (s: string) => s.replace(/[*_~`]/g, "").replace
 /** Destinasi yang ikut tertulis: pilihan yang memang ada di daftar kota itu (urut seperti daftar), lalu ketikan "Lainnya". */
 export function tujuanPerjalanan(p: Pick<PesananPerjalanan, "kota" | "tujuan" | "tujuanLain">): string[] {
   const lain = rapikanTujuanLain(p.tujuanLain);
-  return [...fgTujuanKota(p.kota).filter((n) => p.tujuan.includes(n)), ...(lain ? [`Lainnya: ${lain}`] : [])];
+  return [...tujuanKotaPerjalanan(p.kota).filter((n) => p.tujuan.includes(n)), ...(lain ? [`Lainnya: ${lain}`] : [])];
 }
 
 export const jenisPerjalananById = (id: string): JenisPerjalanan => jenisPerjalanan.find((j) => j.id === id) ?? jenisPerjalanan[0];
@@ -33,10 +34,10 @@ export const jenisPerjalananById = (id: string): JenisPerjalanan => jenisPerjala
 /** Pesan WhatsApp dari kartu pemesanan beranda, dibagi per bagian: rencana, jadwal, destinasi bernomor, peserta dan penginapan; tanpa harga, tanggal kosong ditulis fleksibel. */
 export function pesanPerjalanan(p: PesananPerjalanan): string {
   const jenis = jenisPerjalananById(p.jenis);
-  const kota = fgKota(p.kota);
+  const kota = kotaPerjalananById(p.kota);
   const lama = jenis.sehari ? null : fgLama(p.berangkat, p.pulang);
   // Hanya destinasi dari daftar kota itu dan tempat menginap yang memang ada di daftar yang ikut tertulis.
-  const tujuan = fgTujuanKota(p.kota).filter((n) => p.tujuan.includes(n));
+  const tujuan = tujuanKotaPerjalanan(p.kota).filter((n) => p.tujuan.includes(n));
   const lain = rapikanTujuanLain(p.tujuanLain);
   const menginap = pilihanMenginap.find((m) => m === p.menginap);
   const pakaiMenginap = jenis.menginap && (!lama || lama.hari > 1);
