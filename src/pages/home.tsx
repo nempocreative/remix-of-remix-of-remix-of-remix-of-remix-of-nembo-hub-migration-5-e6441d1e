@@ -1002,7 +1002,7 @@ export default function Home() {
         .home-section-momen-digital { order: 16; }
         .home-section-service-promos { order: 20; }
         .home-section-jeep { order: 21; }
-        .home-section-fg { order: 10; }
+        .home-section-fg { order: 9; }
         .home-section-facts { order: 11; }
         .home-section-upcoming { order: 12; }
         .home-section-service-directory { order: 14; }
