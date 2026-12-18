@@ -1,16 +1,23 @@
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { susunPesanWa } from "@/lib/wa-message";
-import { familyGathering, fgKota, fgLama, fgTeksPeserta, tanggalPanjang, type FgKota, type FgPeserta } from "./family-gathering-garut";
+import { familyGathering, fgKota, fgLama, fgTeksPeserta, fgTujuanKota, tanggalPanjang, type FgKota, type FgPeserta } from "./family-gathering-garut";
 
-/** Jenis perjalanan yang bisa dipesan langsung dari kartu di beranda. */
+/**
+ * Jenis perjalanan yang bisa dipesan langsung dari kartu di beranda.
+ * `sehari`: pulang pergi di hari yang sama, hanya satu tanggal. `menginap`: pengunjung memilih tempat menginapnya.
+ */
 export const jenisPerjalanan = [
-  { id: "family-gathering", label: "Family Gathering", ket: "Kumpul keluarga besar, kantor, atau komunitas.", minimal: familyGathering.minimalPeserta },
-  { id: "city-tour", label: "City Tour", ket: "Keliling kota dan tempat wisatanya.", minimal: 1 },
-  { id: "trip", label: "Trip", ket: "Liburan santai bareng teman atau keluarga.", minimal: 1 },
+  { id: "family-gathering", label: "Family Gathering", ket: "Acara rombongan keluarga besar, kantor, atau komunitas: wisata plus kegiatan bersama.", minimal: familyGathering.minimalPeserta, sehari: false, menginap: true },
+  { id: "city-tour", label: "City Tour", ket: "Keliling kota dalam sehari, pulang pergi tanpa menginap.", minimal: 1, sehari: true, menginap: false },
+  { id: "trip", label: "Trip", ket: "Liburan menginap bareng teman atau keluarga, bebas pilih tempat menginapnya.", minimal: 1, sehari: false, menginap: true },
 ] as const;
 export type JenisPerjalanan = (typeof jenisPerjalanan)[number];
 
-export type PesananPerjalanan = { jenis: JenisPerjalanan["id"]; kota: FgKota["id"]; berangkat: string; pulang: string; peserta: FgPeserta };
+/** Tempat menginap yang bisa dipilih; kosong berarti minta rekomendasi. */
+export const pilihanMenginap = ["Hotel", "Vila", "Homestay"] as const;
+
+/** `tujuan`: satu destinasi dari daftar kota itu, kosong berarti minta rekomendasi. `menginap`: salah satu `pilihanMenginap` atau kosong. */
+export type PesananPerjalanan = { jenis: JenisPerjalanan["id"]; kota: FgKota["id"]; berangkat: string; pulang: string; peserta: FgPeserta; tujuan: string; menginap: string };
 
 export const jenisPerjalananById = (id: string): JenisPerjalanan => jenisPerjalanan.find((j) => j.id === id) ?? jenisPerjalanan[0];
 
@@ -18,7 +25,15 @@ export const jenisPerjalananById = (id: string): JenisPerjalanan => jenisPerjala
 export function pesanPerjalanan(p: PesananPerjalanan): string {
   const jenis = jenisPerjalananById(p.jenis);
   const kota = fgKota(p.kota);
-  const lama = fgLama(p.berangkat, p.pulang);
+  const lama = jenis.sehari ? null : fgLama(p.berangkat, p.pulang);
+  // Hanya destinasi dan tempat menginap yang memang ada di daftar yang ikut tertulis.
+  const tujuan = fgTujuanKota(kota.id).find((n) => n === p.tujuan);
+  const menginap = pilihanMenginap.find((m) => m === p.menginap);
+  const tanggal = jenis.sehari
+    ? [p.berangkat ? `Tanggal: ${tanggalPanjang(p.berangkat)}` : "Tanggal: Fleksibel", "Durasi: 1 hari, tanpa menginap"]
+    : lama
+      ? [`Berangkat: ${tanggalPanjang(p.berangkat)}`, `Pulang: ${tanggalPanjang(lama.hari > 1 ? p.pulang : p.berangkat)}`, `Durasi: ${lama.label}`]
+      : ["Tanggal: Fleksibel"];
   return susunPesanWa({
     judul: `${jenis.label} ${kota.nama}`,
     salam: `Halo Nempo, saya ingin pesan ${jenis.label} ke ${kota.nama}.`,
@@ -28,9 +43,9 @@ export function pesanPerjalanan(p: PesananPerjalanan): string {
         baris: [
           `Jenis perjalanan: ${jenis.label}`,
           `Kota tujuan: ${kota.nama}`,
-          ...(lama
-            ? [`Berangkat: ${tanggalPanjang(p.berangkat)}`, `Pulang: ${tanggalPanjang(lama.hari > 1 ? p.pulang : p.berangkat)}`, `Durasi: ${lama.label}`]
-            : ["Tanggal: Fleksibel"]),
+          `Destinasi: ${tujuan ?? "Belum memilih, mohon rekomendasi"}`,
+          ...tanggal,
+          jenis.menginap && (!lama || lama.hari > 1) && `Menginap di: ${menginap ?? "Bebas, mohon rekomendasi"}`,
           `Jumlah peserta: ${fgTeksPeserta(p.peserta)}`,
         ],
       },
