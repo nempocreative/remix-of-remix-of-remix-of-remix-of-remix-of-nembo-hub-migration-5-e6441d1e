@@ -140,7 +140,6 @@ export function FamilyGatheringGarut() {
             </p>
           </div>
         </div>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-muted-foreground">{fg.deskripsi}</p>
       </div>
     </section>
     <PesertaDrawer open={bukaPeserta} onOpenChange={setBukaPeserta} peserta={peserta} onAtur={aturPeserta} minimal={fg.minimalPeserta} kurang={kurangPeserta} />
