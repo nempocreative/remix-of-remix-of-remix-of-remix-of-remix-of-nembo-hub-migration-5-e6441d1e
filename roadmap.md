@@ -248,3 +248,4 @@
 - [x] Formulir seperti kartu travel di halaman Event Organizer
 - [x] Formulir EO menanyakan mau acara apa dan bentuk kolaborasinya
 - [x] Foto jeep dan wisata Tour and Travel diganti karikatur dari foto aslinya (11 foto)
+- [x] Karikatur dipasang ke kartu Tour and Travel di beranda dan foto Family Gathering, menggantikan foto lama
