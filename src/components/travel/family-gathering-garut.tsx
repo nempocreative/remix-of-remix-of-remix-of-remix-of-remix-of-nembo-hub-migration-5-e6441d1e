@@ -5,6 +5,7 @@ import coverUrl from "@/assets/family-gathering-garut.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
 import { FgRundown } from "@/components/travel/fg-rundown";
+import { ikonSel, isiSel, kotakSel, labelSel, nilaiSel, pilKota, sel } from "@/components/travel/sel-pesan";
 import { PesertaDrawer, batasPeserta } from "@/components/travel/peserta-drawer";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { familyGathering as fg, fgItinerary, fgBerangkatSetelahPulang, fgKota, fgLama, fgPulangSetelahBerangkat, fgRombongan, fgSaran, fgTeks, fgTeksPeserta, fgTotalPeserta, waFamilyGatheringUrl, type FgKota, type FgPeserta, type FgRombongan } from "@/data/family-gathering-garut";
@@ -25,10 +26,6 @@ const caraKerja = [
 const Langkah = ({ n, children }: { n: number; children: React.ReactNode }) => (
   <span className="flex items-center gap-3 text-xl font-bold text-brand-navy"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-navy text-base text-primary-foreground">{n}</span><span className="min-w-0">{children}</span></span>
 );
-const baris = "flex items-center gap-3 border-b border-dashed border-border py-3 focus-within:border-brand";
-const ikonBaris = "size-6 shrink-0 text-brand";
-const labelBaris = "block text-xs font-medium leading-4 text-muted-foreground";
-const polos = "block h-9 w-full min-w-0 max-w-full bg-transparent text-base font-bold text-foreground outline-hidden placeholder:font-normal placeholder:text-muted-foreground";
 const toggle = (list: string[], name: string) => (list.includes(name) ? list.filter((x) => x !== name) : [...list, name]);
 
 /** Paket Family Gathering City Tour: pelanggan memilih kota dan tujuan, lalu formulir membuka WhatsApp Nempo. */
@@ -96,55 +93,51 @@ export function FamilyGatheringGarut() {
     <>
     <section className="bg-brand-sky/40">
       <div className="relative">
-        <img src={coverUrl} alt="Rombongan keluarga berfoto di atas jeep dengan latar pegunungan" className="h-72 w-full object-cover object-[center_35%] sm:h-96 lg:h-[34rem]" fetchPriority="high" width={1280} height={960} />
+        <img src={coverUrl} alt="Rombongan keluarga berfoto di atas jeep dengan latar pegunungan" className="h-52 w-full object-cover object-[center_35%] sm:h-64 lg:h-80" fetchPriority="high" width={1280} height={960} />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/30 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-12 text-primary-foreground sm:px-8 sm:pb-20">
-          <div className="mx-auto max-w-3xl">
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-12 text-primary-foreground sm:px-8 sm:pb-14">
+          <div className="mx-auto max-w-6xl">
             <p className={`${hand} text-lg text-brand-sky sm:text-2xl`}>{fg.catatanTangan}</p>
             <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">Family Gathering <span className="text-brand-sky">City Tour</span></h1>
           </div>
         </div>
       </div>
-      <div className="relative -mt-8 px-4 sm:-mt-14 sm:px-8">
-        <div role="group" aria-label="Cari paket Family Gathering" data-no-deer className="mx-auto max-w-3xl overflow-hidden rounded-3xl bg-card text-foreground shadow-2xl">
-          <div className="px-4 pb-5 pt-1 sm:px-7 sm:pb-7">
-            <div className={baris}>
-              <Bus className={ikonBaris} />
-              <div className="min-w-0 flex-1"><label htmlFor="fg-jemput" className={labelBaris}>Titik jemput (opsional)</label><input id="fg-jemput" form="susun" maxLength={120} className={polos} placeholder="Berangkat dari mana?" value={jemput} onChange={(e) => setJemput(e.target.value)} /></div>
+      <div className="relative -mt-8 px-4 sm:px-8">
+        <div role="group" aria-label="Cari paket Family Gathering" data-no-deer className="mx-auto max-w-6xl rounded-3xl border border-border bg-card p-3 text-foreground shadow-lg sm:p-4">
+          <div className="flex flex-col gap-1.5 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+            <div role="group" aria-label="Mau ke kota mana?" className="flex gap-1.5">
+              {fg.kota.map((k) => { const Ikon = ikonKota[k.id]; const on = kotaId === k.id; return (
+                <button key={k.id} type="button" aria-pressed={on} onClick={() => gantiKota(k.id)} className={`${pilKota(on)} flex items-center justify-center gap-1.5`}>
+                  <Ikon className="hidden size-4 shrink-0 sm:block" />{k.nama}
+                </button>
+              ); })}
             </div>
-            <div role="group" aria-label="Mau ke kota mana?" className={baris}>
-              <MapPin className={ikonBaris} />
-              <div className="min-w-0 flex-1">
-                <p className={labelBaris}>Mau ke kota mana?</p>
-                <div className="mt-1.5 grid grid-cols-3 gap-2">
-                  {fg.kota.map((k) => { const Ikon = ikonKota[k.id]; const on = kotaId === k.id; return (
-                    <button key={k.id} type="button" aria-pressed={on} onClick={() => gantiKota(k.id)} className={`flex h-11 min-w-0 items-center justify-center gap-1.5 rounded-full border px-2 text-sm font-bold transition ${on ? "border-brand-navy bg-brand-navy text-primary-foreground shadow-md" : "border-border bg-background hover:border-brand/50"}`}>
-                      <Ikon className="hidden size-4 shrink-0 sm:block" />{k.nama}
-                    </button>
-                  ); })}
-                </div>
-                <p className="mt-1.5 text-xs leading-5 text-muted-foreground" aria-live="polite">{kota.ket}</p>
-              </div>
+            <p className="min-w-0 px-1 text-xs leading-5 text-muted-foreground lg:text-right" aria-live="polite">{kota.ket}</p>
+          </div>
+          <div className={`mt-2.5 ${kotakSel}`}>
+            <div className={`${sel} col-span-2 lg:flex-[1.6]`}>
+              <Bus className={ikonSel} />
+              <div className="min-w-0 flex-1"><label htmlFor="fg-jemput" className={labelSel}>Titik jemput (opsional)</label><input id="fg-jemput" form="susun" maxLength={120} className={`${isiSel} placeholder:font-normal placeholder:text-muted-foreground`} placeholder="Berangkat dari mana?" value={jemput} onChange={(e) => setJemput(e.target.value)} /></div>
             </div>
-            <div role="group" aria-label="Tanggal perjalanan" className="grid grid-cols-2 gap-4 sm:gap-6">
-              <div className={baris}>
-                <CalendarDays className={`${ikonBaris} hidden sm:block`} />
-                <div className="min-w-0 flex-1"><label htmlFor="fg-berangkat" className={labelBaris}>Berangkat</label><input id="fg-berangkat" form="susun" type="date" className={`${polos} appearance-none text-left`} value={berangkat} onChange={(e) => gantiBerangkat(e.target.value)} /></div>
-              </div>
-              <div className={baris}>
-                <CalendarCheck className={`${ikonBaris} hidden sm:block`} />
-                <div className="min-w-0 flex-1"><label htmlFor="fg-pulang" className={labelBaris}>Pulang</label><input id="fg-pulang" form="susun" type="date" min={berangkat || undefined} className={`${polos} appearance-none text-left`} value={pulang} onChange={(e) => gantiPulang(e.target.value)} /></div>
-              </div>
+            <div className={sel}>
+              <CalendarDays className={`${ikonSel} hidden sm:block`} />
+              <div className="min-w-0 flex-1"><label htmlFor="fg-berangkat" className={labelSel}>Berangkat</label><input id="fg-berangkat" form="susun" type="date" className={isiSel} value={berangkat} onChange={(e) => gantiBerangkat(e.target.value)} /></div>
             </div>
-            <p aria-live="polite" className="mt-2 text-xs leading-5 text-muted-foreground">
-              {lama ? <><span className="mr-2 inline-block rounded-full bg-brand-sky px-2.5 py-0.5 font-bold text-brand-navy">{lama.label}</span>{fgSaran(lama.hari)}</> : pulang ? "Tanggal pulang sudah tersimpan. Isi lagi tanggal berangkat supaya tanggalnya ikut terkirim." : "Isi tanggal berangkat dan pulang, lamanya dihitung otomatis. Boleh dikosongkan kalau tanggalnya masih fleksibel."}
-            </p>
-            <button type="button" aria-haspopup="dialog" aria-label={`Jumlah peserta: ${total ? fgTeksPeserta(peserta) : "belum diisi"}`} onClick={() => setBukaPeserta(true)} className={`${baris} w-full text-left`}>
-              <Users className={ikonBaris} />
-              <span className="min-w-0 flex-1"><span className={labelBaris}>Jumlah peserta</span><span className={`block truncate py-1.5 text-base ${total ? "font-bold text-foreground" : "text-muted-foreground"}`}>{total ? fgTeksPeserta(peserta) : "Ketuk untuk mengisi"}</span></span>
-              <ChevronRight className="size-5 shrink-0 text-muted-foreground" />
+            <div className={sel}>
+              <CalendarCheck className={`${ikonSel} hidden sm:block`} />
+              <div className="min-w-0 flex-1"><label htmlFor="fg-pulang" className={labelSel}>Pulang</label><input id="fg-pulang" form="susun" type="date" min={berangkat || undefined} className={isiSel} value={pulang} onChange={(e) => gantiPulang(e.target.value)} /></div>
+            </div>
+            <button type="button" aria-haspopup="dialog" aria-label={`Jumlah peserta: ${total ? fgTeksPeserta(peserta) : "belum diisi"}`} onClick={() => setBukaPeserta(true)} className={`${sel} col-span-2 hover:bg-brand-sky`}>
+              <Users className={ikonSel} />
+              <span className="min-w-0 flex-1"><span className={labelSel}>Jumlah peserta</span><span className={`${nilaiSel} ${total ? "font-bold text-foreground" : kurangPeserta ? "font-semibold text-destructive" : "text-muted-foreground"}`}>{total ? fgTeksPeserta(peserta) : "Isi jumlah"}</span></span>
+              <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
             </button>
-            <a href="#tujuan" className="mt-5 flex h-14 items-center justify-center gap-2 rounded-full bg-brand px-5 text-base font-bold text-primary-foreground shadow-lg transition hover:-translate-y-0.5">Cari tujuan di {kota.nama}<ArrowRight className="size-5" /></a>
+          </div>
+          <div className="mt-2.5 flex flex-col gap-2 lg:flex-row-reverse lg:items-center lg:justify-between lg:gap-4">
+            <a href="#tujuan" className="flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-bold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 lg:w-auto">Cari tujuan di {kota.nama}<ArrowRight className="size-4" /></a>
+            <p aria-live="polite" className="text-center text-xs leading-5 text-muted-foreground lg:text-left">
+              {lama ? <><span className="mr-2 inline-block rounded-full bg-brand-sky px-2 py-0.5 font-bold text-brand-navy">{lama.label}</span>{fgSaran(lama.hari)}</> : pulang ? "Tanggal pulang sudah tersimpan. Isi lagi tanggal berangkat supaya tanggalnya ikut terkirim." : null}
+            </p>
           </div>
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-muted-foreground">{fg.deskripsi}</p>

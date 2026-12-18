@@ -3,15 +3,10 @@ import { ArrowRight, Bus, CalendarCheck, CalendarDays, BedDouble, Check, Chevron
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { PesertaDrawer, batasPeserta } from "@/components/travel/peserta-drawer";
 import { familyGathering as fg, fgBerangkatSetelahPulang, fgKota, fgLama, fgPulangSetelahBerangkat, fgTeksPeserta, fgTotalPeserta, type FgKota, type FgPeserta } from "@/data/family-gathering-garut";
+import { ikonSel, isiSel, kotakSel, labelSel, nilaiSel, pilKota, sel } from "@/components/travel/sel-pesan";
 import { jenisPerjalanan, jenisPerjalananById, pilihanMenginap, rapikanTujuanLain, tujuanPerjalanan, waPerjalananUrl, type JenisPerjalanan } from "@/data/pesan-perjalanan";
 
 const ikonJenis: Record<JenisPerjalanan["id"], LucideIcon> = { "family-gathering": UsersRound, "city-tour": Bus, trip: Compass };
-const sel = "flex min-w-0 items-center gap-2.5 bg-card px-3 py-2 text-left transition-colors focus-within:bg-brand-sky lg:flex-1 lg:px-4 lg:py-2.5";
-const ikonSel = "size-[18px] shrink-0 text-brand";
-const labelSel = "block text-[11px] font-semibold leading-4 text-muted-foreground";
-const isiSel = "block h-6 w-full min-w-0 max-w-full appearance-none bg-transparent text-left text-sm font-bold text-foreground outline-hidden";
-const nilaiSel = "block truncate text-sm leading-6";
-
 /** Kartu pemesanan perjalanan di beranda: pilih jenis, kota, tanggal, dan jumlah peserta, lalu tombolnya langsung membuka WhatsApp Nempo. Tidak ada yang disimpan. */
 export function HomeTripBooking() {
   const [jenisId, setJenisId] = useState<JenisPerjalanan["id"]>("family-gathering");
@@ -56,12 +51,12 @@ export function HomeTripBooking() {
           </div>
           <div role="group" aria-label="Kota tujuan" className="flex gap-1.5">
             {fg.kota.map((k) => { const on = k.id === kotaId; return (
-              <button type="button" key={k.id} aria-pressed={on} onClick={() => { if (k.id !== kotaId) { setKotaId(k.id); setTujuan([]); setTujuanLain(""); } }} className={`h-9 min-w-0 flex-1 truncate rounded-full border px-4 text-xs font-bold transition-colors sm:text-sm lg:flex-none ${on ? "border-brand bg-brand-sky text-brand-navy" : "border-border bg-card text-muted-foreground hover:border-brand/40"}`}>{k.nama}</button>
+              <button type="button" key={k.id} aria-pressed={on} onClick={() => { if (k.id !== kotaId) { setKotaId(k.id); setTujuan([]); setTujuanLain(""); } }} className={pilKota(on)}>{k.nama}</button>
             ); })}
           </div>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:flex">
+        <div className={`mt-2.5 ${kotakSel}`}>
           <Popover open={bukaTujuan} onOpenChange={setBukaTujuan}>
             <PopoverTrigger asChild>
               <button type="button" aria-label={`Destinasi di ${kota.nama}: ${teksTujuan || "belum dipilih"}`} className={`${sel} col-span-2 hover:bg-brand-sky lg:flex-[2]`}>

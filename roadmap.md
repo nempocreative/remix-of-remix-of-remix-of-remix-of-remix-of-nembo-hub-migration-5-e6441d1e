@@ -10,6 +10,7 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [x] 18 Des 2026: Isian data di atas halaman Family Gathering disamakan gayanya dengan kartu pemesanan beranda; foto atas diperpendek.
 - [x] 18 Des 2026: Kartu pemesanan beranda: tiga jenis perjalanan dibedakan isiannya, destinasi dipilih lewat dropdown, dan pilihan menginap (hotel, vila, homestay).
 - [x] 18 Des 2026: Kartu pemesanan beranda dipercantik; jumlah peserta diisi lewat lembar Dewasa/Anak/Balita seperti di halaman Family Gathering.
 - [x] 18 Des 2026: Kartu di beranda diganti kartu pemesanan perjalanan ala Traveloka: pilih jenis (Family Gathering, City Tour, Trip), kota, tanggal, jumlah peserta, lalu langsung ke WhatsApp. Tanpa judul dan kalimat pengantar di atas kartu (permintaan pemilik); letaknya di atas menu, tepat di bawah kolom pencarian. Destinasi bisa dipilih lebih dari satu dan ada isian "Lainnya".
