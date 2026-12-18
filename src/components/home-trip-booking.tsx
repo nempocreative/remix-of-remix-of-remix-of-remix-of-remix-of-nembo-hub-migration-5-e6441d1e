@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Building2, Bus, CalendarCheck, CalendarDays, BedDouble, ChevronDown, ChevronRight, Compass, MapPin, Mountain, Trees, Users, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowRight, Building2, Bus, CalendarCheck, CalendarDays, BedDouble, Check, ChevronDown, ChevronRight, Compass, MapPin, Mountain, Trees, Users, UsersRound, type LucideIcon } from "lucide-react";
 import fotoUrl from "@/assets/family-gathering-garut.webp";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { PesertaDrawer, batasPeserta } from "@/components/travel/peserta-drawer";
 import { familyGathering as fg, fgBerangkatSetelahPulang, fgKota, fgLama, fgPulangSetelahBerangkat, fgTeksPeserta, fgTotalPeserta, type FgKota, type FgPeserta } from "@/data/family-gathering-garut";
-import { jenisPerjalanan, jenisPerjalananById, pilihanMenginap, waPerjalananUrl, type JenisPerjalanan } from "@/data/pesan-perjalanan";
+import { jenisPerjalanan, jenisPerjalananById, pilihanMenginap, rapikanTujuanLain, tujuanPerjalanan, waPerjalananUrl, type JenisPerjalanan } from "@/data/pesan-perjalanan";
 
 const ikonJenis: Record<JenisPerjalanan["id"], LucideIcon> = { "family-gathering": UsersRound, "city-tour": Bus, trip: Compass };
 const ikonKota: Record<FgKota["id"], LucideIcon> = { garut: Mountain, bandung: Building2, bogor: Trees };
@@ -18,7 +19,9 @@ export function HomeTripBooking() {
   const [kotaId, setKotaId] = useState<FgKota["id"]>("garut");
   const [berangkat, setBerangkat] = useState("");
   const [pulang, setPulang] = useState("");
-  const [tujuan, setTujuan] = useState("");
+  const [tujuan, setTujuan] = useState<string[]>([]);
+  const [tujuanLain, setTujuanLain] = useState("");
+  const [bukaTujuan, setBukaTujuan] = useState(false);
   const [menginap, setMenginap] = useState("");
   const [peserta, setPeserta] = useState<FgPeserta>({ dewasa: 0, anak: 0, balita: 0 });
   const [bukaPeserta, setBukaPeserta] = useState(false);
@@ -26,6 +29,8 @@ export function HomeTripBooking() {
   const jenis = jenisPerjalananById(jenisId);
   const total = fgTotalPeserta(peserta);
   const kota = fgKota(kotaId);
+  const teksTujuan = tujuanPerjalanan({ kota: kotaId, tujuan, tujuanLain }).join(", ");
+  const centang = (nama: string) => setTujuan((t) => (t.includes(nama) ? t.filter((n) => n !== nama) : [...t, nama]));
   const lama = jenis.sehari ? null : fgLama(berangkat, pulang);
   const aturPeserta = (id: keyof FgPeserta, n: number) => { setKurang(false); setPeserta((p) => ({ ...p, [id]: batasPeserta(n) })); };
   // Berangkat dan pulang saling menyesuaikan; tanggal yang sudah diisi tidak pernah terhapus oleh kolom lain.
@@ -36,7 +41,7 @@ export function HomeTripBooking() {
     e.preventDefault();
     // Jumlah peserta diisi lewat lembar pilihan: kurang dari minimal membuka lembarnya.
     if (total < jenis.minimal) { setKurang(true); setBukaPeserta(true); return; }
-    window.open(waPerjalananUrl({ jenis: jenisId, kota: kotaId, berangkat, pulang, peserta, tujuan, menginap }), "_blank", "noopener,noreferrer");
+    window.open(waPerjalananUrl({ jenis: jenisId, kota: kotaId, berangkat, pulang, peserta, tujuan, tujuanLain, menginap }), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -62,23 +67,46 @@ export function HomeTripBooking() {
             </div>
             <div role="group" aria-label="Kota tujuan" className="mt-2 grid grid-cols-3 gap-2">
               {fg.kota.map((k) => { const Ikon = ikonKota[k.id]; const on = k.id === kotaId; return (
-                <button type="button" key={k.id} aria-pressed={on} onClick={() => { setKotaId(k.id); setTujuan(""); }} className={`flex min-w-0 flex-col items-center gap-1 rounded-2xl border-2 px-2 py-2.5 text-sm font-bold transition-colors sm:flex-row sm:justify-center sm:gap-2 ${on ? "border-brand bg-brand-sky text-brand-navy" : "border-transparent bg-secondary text-foreground hover:border-brand/40"}`}>
+                <button type="button" key={k.id} aria-pressed={on} onClick={() => { if (k.id !== kotaId) { setKotaId(k.id); setTujuan([]); setTujuanLain(""); } }} className={`flex min-w-0 flex-col items-center gap-1 rounded-2xl border-2 px-2 py-2.5 text-sm font-bold transition-colors sm:flex-row sm:justify-center sm:gap-2 ${on ? "border-brand bg-brand-sky text-brand-navy" : "border-transparent bg-secondary text-foreground hover:border-brand/40"}`}>
                   <Ikon className={`size-5 shrink-0 ${on ? "text-brand" : "text-muted-foreground"}`} /><span className="min-w-0 truncate">{k.nama}</span>
                 </button>
               ); })}
             </div>
 
             <div className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-4">
-              <div className={`${sel} col-span-2`}>
-                <MapPin className={ikonSel} />
-                <div className="min-w-0 flex-1"><label htmlFor="home-tujuan" className={labelSel}>Destinasi di {kota.nama}</label>
-                  <select id="home-tujuan" className={`${isiSel} cursor-pointer truncate`} value={tujuan} onChange={(e) => setTujuan(e.target.value)}>
-                    <option value="">Belum tahu, minta rekomendasi</option>
-                    {kota.kelompok.map((g) => <optgroup key={g.judul} label={g.judul}>{g.tujuan.map((t) => <option key={t.nama} value={t.nama}>{t.nama}</option>)}</optgroup>)}
-                  </select>
-                </div>
-                <ChevronDown aria-hidden className="size-5 shrink-0 text-muted-foreground" />
-              </div>
+              <Popover open={bukaTujuan} onOpenChange={setBukaTujuan}>
+                <PopoverTrigger asChild>
+                  <button type="button" aria-label={`Destinasi di ${kota.nama}: ${teksTujuan || "belum dipilih"}`} className={`${sel} col-span-2 hover:bg-brand-sky`}>
+                    <MapPin className={ikonSel} />
+                    <span className="min-w-0 flex-1"><span className={labelSel}>Destinasi di {kota.nama}{tujuan.length > 1 ? ` (${tujuan.length} dipilih)` : ""}</span><span className={`block truncate text-[15px] leading-7 ${teksTujuan ? "font-bold text-foreground" : "text-muted-foreground"}`}>{teksTujuan || "Belum tahu, minta rekomendasi"}</span></span>
+                    <ChevronDown aria-hidden className={`size-5 shrink-0 text-muted-foreground transition-transform ${bukaTujuan ? "rotate-180" : ""}`} />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent align="start" collisionPadding={12} aria-label={`Pilih destinasi di ${kota.nama}`} className="flex max-h-[min(26rem,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) min-w-64 flex-col overflow-hidden rounded-2xl border-border bg-card p-0 text-foreground shadow-xl">
+                  <p className="border-b border-border px-4 py-2.5 text-xs text-muted-foreground">Boleh pilih lebih dari satu.</p>
+                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-1">
+                    {kota.kelompok.map((g) => (
+                      <fieldset key={g.judul} className="py-1">
+                        <legend className="px-2 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{g.judul}</legend>
+                        {g.tujuan.map((t) => { const on = tujuan.includes(t.nama); return (
+                          <label key={t.nama} className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-sm transition-colors focus-within:bg-brand-sky hover:bg-secondary ${on ? "font-bold text-brand-navy" : ""}`}>
+                            <input type="checkbox" className="peer sr-only" checked={on} onChange={() => centang(t.nama)} />
+                            <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-md border-2 ${on ? "border-brand bg-brand text-primary-foreground" : "border-border bg-card"}`}>{on && <Check className="size-3.5" strokeWidth={3} />}</span>
+                            <span className="min-w-0 flex-1">{t.nama}</span>
+                          </label>
+                        ); })}
+                      </fieldset>
+                    ))}
+                  </div>
+                  <div className="border-t border-border p-3">
+                    <label htmlFor="home-tujuan-lain" className={labelSel}>Lainnya (tidak ada di daftar)</label>
+                    <div className="mt-1 flex gap-2">
+                      <input id="home-tujuan-lain" type="text" maxLength={100} autoComplete="off" enterKeyHint="done" placeholder="Ketik nama tempatnya" value={tujuanLain} onChange={(e) => setTujuanLain(e.target.value)} onBlur={() => setTujuanLain(rapikanTujuanLain)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); setBukaTujuan(false); } }} className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-base text-foreground outline-hidden placeholder:text-muted-foreground focus:border-brand" />
+                      <button type="button" onClick={() => setBukaTujuan(false)} className="h-11 shrink-0 rounded-full bg-brand px-5 text-sm font-bold text-primary-foreground">Selesai</button>
+                    </div>
+                  </div>
+                </PopoverContent>
+              </Popover>
               <div className={`${sel} ${jenis.sehari ? "col-span-2" : ""}`}>
                 <CalendarDays className={`${ikonSel} ${jenis.sehari ? "" : "hidden sm:block"}`} />
                 <div className="min-w-0 flex-1"><label htmlFor="home-berangkat" className={labelSel}>{jenis.sehari ? "Tanggal" : "Berangkat"}</label><input id="home-berangkat" type="date" className={isiSel} value={berangkat} onChange={(e) => gantiBerangkat(e.target.value)} /></div>

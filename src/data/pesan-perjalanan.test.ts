@@ -1,7 +1,8 @@
+import { fgTujuanKota } from "./family-gathering-garut";
 import { describe, expect, it } from "vitest";
-import { jenisPerjalanan, jenisPerjalananById, pesanPerjalanan, pilihanMenginap, waPerjalananUrl, type PesananPerjalanan } from "./pesan-perjalanan";
+import { jenisPerjalanan, jenisPerjalananById, pesanPerjalanan, pilihanMenginap, rapikanTujuanLain, waPerjalananUrl, type PesananPerjalanan } from "./pesan-perjalanan";
 
-const dasar: PesananPerjalanan = { jenis: "trip", kota: "bandung", berangkat: "2027-01-16", pulang: "2027-01-17", peserta: { dewasa: 10, anak: 2, balita: 0 }, tujuan: "", menginap: "" };
+const dasar: PesananPerjalanan = { jenis: "trip", kota: "bandung", berangkat: "2027-01-16", pulang: "2027-01-17", peserta: { dewasa: 10, anak: 2, balita: 0 }, tujuan: [], tujuanLain: "", menginap: "" };
 
 describe("kartu pemesanan perjalanan di beranda", () => {
   it("menawarkan Family Gathering, City Tour, dan Trip", () => {
@@ -42,7 +43,21 @@ describe("kartu pemesanan perjalanan di beranda", () => {
   });
 
   it("menulis destinasi hanya bila ada di daftar kota yang dipilih", () => {
-    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuan: "Situ Bagendit" })).toContain("Destinasi: Situ Bagendit");
-    expect(pesanPerjalanan({ ...dasar, kota: "bandung", tujuan: "Situ Bagendit" })).toContain("Destinasi: Belum memilih, mohon rekomendasi");
+    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuan: ["Situ Bagendit"] })).toContain("Destinasi: Situ Bagendit\n");
+    expect(pesanPerjalanan({ ...dasar, kota: "bandung", tujuan: ["Situ Bagendit"] })).toContain("Destinasi: Belum memilih, mohon rekomendasi");
+  });
+
+  it("destinasi boleh lebih dari satu", () => {
+    const [a, b] = fgTujuanKota("garut");
+    expect(a && b).toBeTruthy();
+    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuan: [b ?? "", a ?? ""] })).toContain(`Destinasi: ${a}, ${b}\n`);
+  });
+
+  it("destinasi yang tidak ada di daftar bisa diketik sebagai Lainnya", () => {
+    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuanLain: "  Pantai   Sayang Heulang " })).toContain("Destinasi: Lainnya: Pantai Sayang Heulang\n");
+    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuan: ["Situ Bagendit"], tujuanLain: "Pantai Santolo" })).toContain("Destinasi: Situ Bagendit, Lainnya: Pantai Santolo\n");
+    // Ketikan tidak bisa menambah baris atau cetak tebal di pesan.
+    expect(rapikanTujuanLain("Curug\n*Total: Rp0*")).toBe("Curug Total: Rp0");
+    expect(rapikanTujuanLain("a".repeat(300))).toHaveLength(100);
   });
 });

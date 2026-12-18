@@ -16,8 +16,17 @@ export type JenisPerjalanan = (typeof jenisPerjalanan)[number];
 /** Tempat menginap yang bisa dipilih; kosong berarti minta rekomendasi. */
 export const pilihanMenginap = ["Hotel", "Vila", "Homestay"] as const;
 
-/** `tujuan`: satu destinasi dari daftar kota itu, kosong berarti minta rekomendasi. `menginap`: salah satu `pilihanMenginap` atau kosong. */
-export type PesananPerjalanan = { jenis: JenisPerjalanan["id"]; kota: FgKota["id"]; berangkat: string; pulang: string; peserta: FgPeserta; tujuan: string; menginap: string };
+/** `tujuan`: destinasi dari daftar kota itu, boleh lebih dari satu. `tujuanLain`: destinasi yang diketik sendiri karena tidak ada di daftar. Keduanya kosong berarti minta rekomendasi. `menginap`: salah satu `pilihanMenginap` atau kosong. */
+export type PesananPerjalanan = { jenis: JenisPerjalanan["id"]; kota: FgKota["id"]; berangkat: string; pulang: string; peserta: FgPeserta; tujuan: readonly string[]; tujuanLain: string; menginap: string };
+
+/** Destinasi ketikan pengunjung: satu baris, paling banyak 100 huruf, tanpa tanda format WhatsApp. */
+export const rapikanTujuanLain = (s: string) => s.replace(/[*_~`]/g, "").replace(/\s+/g, " ").trim().slice(0, 100).trim();
+
+/** Destinasi yang ikut tertulis: pilihan yang memang ada di daftar kota itu (urut seperti daftar), lalu ketikan "Lainnya". */
+export function tujuanPerjalanan(p: Pick<PesananPerjalanan, "kota" | "tujuan" | "tujuanLain">): string[] {
+  const lain = rapikanTujuanLain(p.tujuanLain);
+  return [...fgTujuanKota(p.kota).filter((n) => p.tujuan.includes(n)), ...(lain ? [`Lainnya: ${lain}`] : [])];
+}
 
 export const jenisPerjalananById = (id: string): JenisPerjalanan => jenisPerjalanan.find((j) => j.id === id) ?? jenisPerjalanan[0];
 
@@ -26,8 +35,8 @@ export function pesanPerjalanan(p: PesananPerjalanan): string {
   const jenis = jenisPerjalananById(p.jenis);
   const kota = fgKota(p.kota);
   const lama = jenis.sehari ? null : fgLama(p.berangkat, p.pulang);
-  // Hanya destinasi dan tempat menginap yang memang ada di daftar yang ikut tertulis.
-  const tujuan = fgTujuanKota(kota.id).find((n) => n === p.tujuan);
+  // Hanya tempat menginap yang memang ada di daftar yang ikut tertulis.
+  const tujuan = tujuanPerjalanan(p);
   const menginap = pilihanMenginap.find((m) => m === p.menginap);
   const tanggal = jenis.sehari
     ? [p.berangkat ? `Tanggal: ${tanggalPanjang(p.berangkat)}` : "Tanggal: Fleksibel", "Durasi: 1 hari, tanpa menginap"]
@@ -43,7 +52,7 @@ export function pesanPerjalanan(p: PesananPerjalanan): string {
         baris: [
           `Jenis perjalanan: ${jenis.label}`,
           `Kota tujuan: ${kota.nama}`,
-          `Destinasi: ${tujuan ?? "Belum memilih, mohon rekomendasi"}`,
+          `Destinasi: ${tujuan.length ? tujuan.join(", ") : "Belum memilih, mohon rekomendasi"}`,
           ...tanggal,
           jenis.menginap && (!lama || lama.hari > 1) && `Menginap di: ${menginap ?? "Bebas, mohon rekomendasi"}`,
           `Jumlah peserta: ${fgTeksPeserta(p.peserta)}`,
