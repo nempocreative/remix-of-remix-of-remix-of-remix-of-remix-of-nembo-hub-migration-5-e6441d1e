@@ -130,7 +130,7 @@ export default function EventOrganizerPage() {
 
         {/* ── FORMULIR ── */}
         <section id="formulir" className="mx-auto max-w-5xl scroll-mt-24 px-4 py-6 sm:px-6">
-          <EoBooking paket={pkg} onPaket={setPkg} />
+          <EoBooking />
         </section>
 
         <section aria-labelledby="eo-collab-intro" className="eo-collaboration border-b border-dashed border-border bg-secondary text-foreground" data-no-deer>

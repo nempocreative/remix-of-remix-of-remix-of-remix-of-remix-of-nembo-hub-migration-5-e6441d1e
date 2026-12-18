@@ -1,14 +1,15 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, CalendarDays, ChevronDown, MapPin, PartyPopper, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, Handshake, MapPin, PartyPopper, Users } from "lucide-react";
 import { ikonSel, isiSel, kotakSel, labelSel, sel } from "@/components/travel/sel-pesan";
 import { pilihanTamu } from "@/data/pesan-wedding";
-import { jenisAcaraEo, paketEo, waEoUrl } from "@/data/pesan-eo";
+import { bentukKerjaSamaEo, jenisAcaraEo, waEoUrl } from "@/data/pesan-eo";
 
 const ikon = `${ikonSel} hidden sm:block`;
 const panah = "size-4 shrink-0 text-muted-foreground";
 
-/** Kartu isian ringkas seperti kartu pemesanan perjalanan di beranda; paket yang dipilih ikut dipakai bagian paket di bawahnya. */
-export function EoBooking({ paket, onPaket }: { paket: number; onPaket: (i: number) => void }) {
+/** Kartu isian ringkas seperti kartu pemesanan perjalanan di beranda: menanyakan mau acara apa dan bentuk kerja samanya. */
+export function EoBooking() {
+  const [kerjaSama, setKerjaSama] = useState("");
   const [acara, setAcara] = useState("");
   const [tanggal, setTanggal] = useState("");
   const [lokasi, setLokasi] = useState("");
@@ -16,26 +17,28 @@ export function EoBooking({ paket, onPaket }: { paket: number; onPaket: (i: numb
 
   const kirim = (e: FormEvent) => {
     e.preventDefault();
-    window.open(waEoUrl({ paket: paketEo[paket] ?? paketEo[1], acara, tanggal, lokasi, tamu }), "_blank", "noopener,noreferrer");
+    window.open(waEoUrl({ kerjaSama, acara, tanggal, lokasi, tamu }), "_blank", "noopener,noreferrer");
   };
 
   return (
     <form aria-label="Konsultasi acara" onSubmit={kirim} className="rounded-3xl border border-border bg-card p-3 shadow-lg shadow-brand-navy/10 sm:p-4">
-      <div role="group" aria-label="Paket EO" className="flex gap-1 rounded-full bg-brand-sky p-1 lg:inline-flex">
-        {paketEo.map((p, i) => (
-          <button key={p} type="button" aria-pressed={paket === i} onClick={() => onPaket(i)} className={`h-9 min-w-0 flex-1 truncate rounded-full px-2 text-xs font-bold transition-colors min-[400px]:px-4 sm:text-sm lg:flex-none ${paket === i ? "bg-brand text-primary-foreground shadow-sm" : "text-brand-navy/70 hover:text-brand"}`}>
-            {p}
-          </button>
-        ))}
-      </div>
-
-      <div className={`mt-2.5 ${kotakSel}`}>
+      <div className={kotakSel}>
         <div className={`${sel} col-span-2`}>
           <PartyPopper className={ikon} />
-          <div className="min-w-0 flex-1"><label htmlFor="eo-acara" className={labelSel}>Jenis acara</label>
+          <div className="min-w-0 flex-1"><label htmlFor="eo-acara" className={labelSel}>Mau acara apa?</label>
             <select id="eo-acara" className={`${isiSel} cursor-pointer truncate`} value={acara} onChange={(e) => setAcara(e.target.value)}>
               <option value="">Belum tahu</option>
               {jenisAcaraEo.map((a) => <option key={a} value={a}>{a}</option>)}
+            </select>
+          </div>
+          <ChevronDown aria-hidden className={panah} />
+        </div>
+        <div className={`${sel} col-span-2`}>
+          <Handshake className={ikon} />
+          <div className="min-w-0 flex-1"><label htmlFor="eo-kerja-sama" className={labelSel}>Kerja samanya seperti apa?</label>
+            <select id="eo-kerja-sama" className={`${isiSel} cursor-pointer truncate`} value={kerjaSama} onChange={(e) => setKerjaSama(e.target.value)}>
+              <option value="">Belum tahu, minta saran</option>
+              {bentukKerjaSamaEo.map((k) => <option key={k} value={k}>{k}</option>)}
             </select>
           </div>
           <ChevronDown aria-hidden className={panah} />

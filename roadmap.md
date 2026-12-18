@@ -246,3 +246,4 @@
 - [x] Formulir wedding dibuat seperti kartu pemesanan travel
 - [x] Slide upacara adat di banner utama beranda
 - [x] Formulir seperti kartu travel di halaman Event Organizer
+- [x] Formulir EO menanyakan mau acara apa dan bentuk kolaborasinya
