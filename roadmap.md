@@ -10,6 +10,8 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [ ] 18 Des 2026: Kartu pemesanan beranda dipercantik; jumlah peserta diisi lewat lembar Dewasa/Anak/Balita seperti di halaman Family Gathering.
+- [x] 18 Des 2026: Kartu di beranda diganti kartu pemesanan perjalanan ala Traveloka: pilih jenis (Family Gathering, City Tour, Trip), kota, tanggal, jumlah peserta, lalu langsung ke WhatsApp. Tanpa judul dan kalimat pengantar di atas kartu (permintaan pemilik); letaknya tepat di bawah menu.
 - [x] 18 Des 2026: Tanggal pulang Family Gathering tetap tampil dan tersimpan saat tanggal diubah di HP (kolom pulang tidak lagi dikunci; berangkat dan pulang saling menyesuaikan).
 - [x] 18 Des 2026: Kartu jadwal Family Gathering di beranda (contoh acara 2 Hari 1 Malam per kota, tombol ke halaman paket), di bawah Wisata Jeep.
 - [x] 16 Des 2026: Tulisan banner GGS di beranda dikecilkan agar tidak menutupi wajah di foto (di ponsel keterangannya diringkas menjadi kode promo); foto lama kursi pink dihapus.

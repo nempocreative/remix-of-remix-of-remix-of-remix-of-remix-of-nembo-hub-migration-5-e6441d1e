@@ -359,7 +359,7 @@ export type FgPesanan = {
   catatan: string;
 };
 
-const tanggalPanjang = (iso: string) => {
+export const tanggalPanjang = (iso: string) => {
   const d = new Date(`${iso}T00:00:00+07:00`);
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 };
