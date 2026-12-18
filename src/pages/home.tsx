@@ -15,6 +15,7 @@ import { HOME_SERVICE_BANNERS } from "@/data/home-service-banners";
 import { applyBannerRows, type BannerRow } from "@/lib/home-banner-sync";
 import { MomenDigitalShowcase } from "@/components/momen-digital-showcase";
 import { JeepHomeShowcase } from "@/components/jeep-home-showcase";
+import { FgHomeSchedule } from "@/components/fg-home-schedule";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
 import { NempoServicesSection } from "@/components/nempo-services-section";
@@ -1001,6 +1002,7 @@ export default function Home() {
         .home-section-momen-digital { order: 16; }
         .home-section-service-promos { order: 20; }
         .home-section-jeep { order: 21; }
+        .home-section-fg { order: 21; }
         .home-section-facts { order: 11; }
         .home-section-upcoming { order: 12; }
         .home-section-service-directory { order: 14; }
@@ -1157,6 +1159,11 @@ export default function Home() {
         {/* ── Wisata Jeep ── */}
         <section className="home-section-jeep">
           <JeepHomeShowcase />
+        </section>
+
+        {/* ── Jadwal Family Gathering ── */}
+        <section className="home-section-fg">
+          <FgHomeSchedule />
         </section>
 
         {/* ── Kuliner Populer ── */}

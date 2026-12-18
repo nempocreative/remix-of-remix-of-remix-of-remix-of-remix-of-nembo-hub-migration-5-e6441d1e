@@ -137,7 +137,7 @@ export function FamilyGatheringGarut() {
               </div>
             </div>
             <p aria-live="polite" className="mt-2 text-xs leading-5 text-muted-foreground">
-              {lama ? <><span className="mr-2 inline-block rounded-full bg-brand-sky px-2.5 py-0.5 font-bold text-brand-navy">{lama.label}</span>{fgSaran(lama.hari)}</> : "Isi tanggal berangkat dan pulang, lamanya dihitung otomatis. Boleh dikosongkan kalau tanggalnya masih fleksibel."}
+              {lama ? <><span className="mr-2 inline-block rounded-full bg-brand-sky px-2.5 py-0.5 font-bold text-brand-navy">{lama.label}</span>{fgSaran(lama.hari)}</> : pulang ? "Tanggal pulang sudah tersimpan. Isi lagi tanggal berangkat supaya tanggalnya ikut terkirim." : "Isi tanggal berangkat dan pulang, lamanya dihitung otomatis. Boleh dikosongkan kalau tanggalnya masih fleksibel."}
             </p>
             <button type="button" aria-haspopup="dialog" aria-label={`Jumlah peserta: ${total ? fgTeksPeserta(peserta) : "belum diisi"}`} onClick={() => setBukaPeserta(true)} className={`${baris} w-full text-left`}>
               <Users className={ikonBaris} />
