@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FgRundown } from "@/components/travel/fg-rundown";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { familyGathering as fg, fgItinerary, fgKota, fgLama, fgRombongan, fgSaran, fgTeks, fgTeksPeserta, fgTotalPeserta, waFamilyGatheringUrl, type FgKota, type FgPeserta, type FgRombongan } from "@/data/family-gathering-garut";
+import { familyGathering as fg, fgItinerary, fgKota, fgLama, fgPulangSetelahBerangkat, fgRombongan, fgSaran, fgTeks, fgTeksPeserta, fgTotalPeserta, waFamilyGatheringUrl, type FgKota, type FgPeserta, type FgRombongan } from "@/data/family-gathering-garut";
 
 // Satu ukuran untuk semua kolom: tinggi 48px, lebar penuh, dan kolom tanggal mengikuti lebar kolom di iPhone.
 const inputClass = "block h-12 min-w-0 w-full max-w-full rounded-md border border-input bg-background px-3 text-left text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
@@ -80,7 +80,7 @@ export function FamilyGatheringGarut() {
   const hari = lama?.hari ?? 2;
   const itinerary = fgItinerary(hari);
   // Tanggal pulang tidak boleh lebih awal dari berangkat.
-  const gantiBerangkat = (v: string) => { setBerangkat(v); if (!v || !pulang || pulang < v) setPulang(v); };
+  const gantiBerangkat = (v: string) => { setBerangkat(v); setPulang((p) => fgPulangSetelahBerangkat(v, p)); };
 
   // Tidak ada yang disimpan: formulir langsung membuka WhatsApp Nempo dari klik ini.
   const kirim = (e: FormEvent<HTMLFormElement>) => {

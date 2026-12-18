@@ -430,3 +430,9 @@ export function pesanFamilyGathering(p: FgPesanan): string {
 }
 
 export const waFamilyGatheringUrl = (p: FgPesanan) => `${NEMPO_CONSULT_URL}?text=${encodeURIComponent(pesanFamilyGathering(p))}`;
+
+/** Tanggal pulang setelah tanggal berangkat diganti: tetap, kecuali kosong atau lebih awal dari berangkat. Berangkat yang kosong (sedang diketik ulang) tidak menghapus tanggal pulang. */
+export function fgPulangSetelahBerangkat(berangkat: string, pulang: string): string {
+  if (!berangkat) return pulang;
+  return !pulang || pulang < berangkat ? berangkat : pulang;
+}
