@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FgRundown } from "@/components/travel/fg-rundown";
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { familyGathering as fg, fgItinerary, fgKota, fgLama, fgPulangSetelahBerangkat, fgRombongan, fgSaran, fgTeks, fgTeksPeserta, fgTotalPeserta, waFamilyGatheringUrl, type FgKota, type FgPeserta, type FgRombongan } from "@/data/family-gathering-garut";
+import { familyGathering as fg, fgItinerary, fgBerangkatSetelahPulang, fgKota, fgLama, fgPulangSetelahBerangkat, fgRombongan, fgSaran, fgTeks, fgTeksPeserta, fgTotalPeserta, waFamilyGatheringUrl, type FgKota, type FgPeserta, type FgRombongan } from "@/data/family-gathering-garut";
 
 // Satu ukuran untuk semua kolom: tinggi 48px, lebar penuh, dan kolom tanggal mengikuti lebar kolom di iPhone.
 const inputClass = "block h-12 min-w-0 w-full max-w-full rounded-md border border-input bg-background px-3 text-left text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
@@ -81,6 +81,8 @@ export function FamilyGatheringGarut() {
   const itinerary = fgItinerary(hari);
   // Tanggal pulang tidak boleh lebih awal dari berangkat.
   const gantiBerangkat = (v: string) => { setBerangkat(v); setPulang((p) => fgPulangSetelahBerangkat(v, p)); };
+  // Tanggal pulang selalu bisa diisi dan tetap tampil; berangkat ikut menyesuaikan bila kosong atau lebih lambat.
+  const gantiPulang = (v: string) => { setPulang(v); setBerangkat((b) => fgBerangkatSetelahPulang(v, b)); };
 
   // Tidak ada yang disimpan: formulir langsung membuka WhatsApp Nempo dari klik ini.
   const kirim = (e: FormEvent<HTMLFormElement>) => {
@@ -131,7 +133,7 @@ export function FamilyGatheringGarut() {
               </div>
               <div className={baris}>
                 <CalendarCheck className={`${ikonBaris} hidden sm:block`} />
-                <div className="min-w-0 flex-1"><label htmlFor="fg-pulang" className={labelBaris}>Pulang</label><input id="fg-pulang" form="susun" type="date" min={berangkat || undefined} disabled={!berangkat} className={`${polos} appearance-none text-left disabled:opacity-50`} value={pulang} onChange={(e) => setPulang(e.target.value)} /></div>
+                <div className="min-w-0 flex-1"><label htmlFor="fg-pulang" className={labelBaris}>Pulang</label><input id="fg-pulang" form="susun" type="date" min={berangkat || undefined} className={`${polos} appearance-none text-left`} value={pulang} onChange={(e) => gantiPulang(e.target.value)} /></div>
               </div>
             </div>
             <p aria-live="polite" className="mt-2 text-xs leading-5 text-muted-foreground">

@@ -436,3 +436,9 @@ export function fgPulangSetelahBerangkat(berangkat: string, pulang: string): str
   if (!berangkat) return pulang;
   return !pulang || pulang < berangkat ? berangkat : pulang;
 }
+
+/** Tanggal berangkat setelah tanggal pulang diganti: tetap, kecuali kosong atau lebih lambat dari pulang. Pulang yang kosong (sedang diganti) tidak menghapus tanggal berangkat. */
+export function fgBerangkatSetelahPulang(pulang: string, berangkat: string): string {
+  if (!pulang) return berangkat;
+  return !berangkat || berangkat > pulang ? pulang : berangkat;
+}

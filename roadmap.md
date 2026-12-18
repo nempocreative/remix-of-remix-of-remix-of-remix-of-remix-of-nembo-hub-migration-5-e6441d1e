@@ -10,6 +10,8 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [x] 18 Des 2026: Tanggal pulang Family Gathering tetap tampil dan tersimpan saat tanggal diubah di HP (kolom pulang tidak lagi dikunci; berangkat dan pulang saling menyesuaikan).
+- [ ] 18 Des 2026: Kartu jadwal Family Gathering ditampilkan di beranda.
 - [x] 16 Des 2026: Tulisan banner GGS di beranda dikecilkan agar tidak menutupi wajah di foto (di ponsel keterangannya diringkas menjadi kode promo); foto lama kursi pink dihapus.
 - [x] 16 Des 2026: Banner di halaman promo GGS diganti foto pelajar/mahasiswa yang berbeda dari banner beranda.
 - [x] 16 Des 2026: Tulisan banner utama GGS menjadi "Diskon 30% treatment GGS Beauty untuk pelajar dan mahasiswa".

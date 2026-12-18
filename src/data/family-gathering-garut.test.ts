@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { familyGathering, fgItinerary, fgLama, fgPulangSetelahBerangkat, fgTeksPeserta, fgTotalPeserta, fgTujuanKota, pesanFamilyGathering, waFamilyGatheringUrl, type FgPesanan } from "./family-gathering-garut";
+import { familyGathering, fgBerangkatSetelahPulang, fgItinerary, fgLama, fgPulangSetelahBerangkat, fgTeksPeserta, fgTotalPeserta, fgTujuanKota, pesanFamilyGathering, waFamilyGatheringUrl, type FgPesanan } from "./family-gathering-garut";
 import { mainNavItems } from "./main-nav-items";
 
 const dasar: FgPesanan = { nama: " Bu Rina ", jenis: "perusahaan", instansi: " PT Maju Bersama ", kota: "garut", berangkat: "2027-01-16", pulang: "2027-01-17", peserta: { dewasa: 40, anak: 0, balita: 0 }, jemput: "Bandung", tujuan: [], kegiatan: [], tujuanLain: "", catatan: "" };
@@ -52,6 +52,13 @@ describe("paket Family Gathering City Tour", () => {
     expect(fgPulangSetelahBerangkat("2027-01-17", "2027-01-18")).toBe("2027-01-18");
     expect(fgPulangSetelahBerangkat("2027-01-25", "2027-01-18")).toBe("2027-01-25");
     expect(fgPulangSetelahBerangkat("2027-01-16", "")).toBe("2027-01-16");
+  });
+
+  it("tanggal pulang bisa diisi kapan saja dan tanggal berangkat menyesuaikan", () => {
+    expect(fgBerangkatSetelahPulang("2027-01-18", "")).toBe("2027-01-18");
+    expect(fgBerangkatSetelahPulang("2027-01-18", "2027-01-16")).toBe("2027-01-16");
+    expect(fgBerangkatSetelahPulang("2027-01-10", "2027-01-16")).toBe("2027-01-10");
+    expect(fgBerangkatSetelahPulang("", "2027-01-16")).toBe("2027-01-16");
   });
 
   it("menulis rombongan atas nama perusahaan, sekolah, komunitas, atau keluarga", () => {
