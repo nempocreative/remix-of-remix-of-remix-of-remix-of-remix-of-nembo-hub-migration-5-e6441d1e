@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Burst, Reveal, Ring, SectionHead, StickerIcon, Squiggle, eoIconCss, hand } from "@/components/eo-style";
 import { EoStageLightsBg, EoStageScene } from "@/components/eo-stage-banner";
+import { EoBooking } from "@/components/eo-booking";
 import { SEO } from "@/components/seo";
 import { eoTestimonials as testimonials } from "@/data/eo-testimonials";
 import { LO_ADDONS, LO_EXCLUSION_NOTE, LO_TARIFFS, loRupiah } from "@/data/liaison-officer";
@@ -125,6 +126,11 @@ export default function EventOrganizerPage() {
           <svg className="pointer-events-none absolute bottom-0 left-0 w-full text-brand-sky" viewBox="0 0 1440 26" preserveAspectRatio="none" aria-hidden>
             <path d="M0,14 C240,26 480,2 720,12 C960,24 1200,4 1440,14 L1440,26 L0,26 Z" fill="currentColor" />
           </svg>
+        </section>
+
+        {/* ── FORMULIR ── */}
+        <section id="formulir" className="mx-auto max-w-5xl scroll-mt-24 px-4 py-6 sm:px-6">
+          <EoBooking paket={pkg} onPaket={setPkg} />
         </section>
 
         <section aria-labelledby="eo-collab-intro" className="eo-collaboration border-b border-dashed border-border bg-secondary text-foreground" data-no-deer>

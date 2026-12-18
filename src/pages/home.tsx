@@ -20,6 +20,7 @@ import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
 import { NempoServicesSection } from "@/components/nempo-services-section";
 import { festiveSeason } from "@/lib/festive-season";
+import upacaraAdatBannerImage from "@/assets/wedding-adat/penari-lengser-pelaminan.webp";
 import ggsPromoBannerImage from "@/assets/home-services/ggs-pelajar-mahasiswa.webp";
 import { GGS_PROMO_BERLAKU_SAMPAI, GGS_PROMO_DISKON_PERSEN, GGS_PROMO_KODE, promoGgsAktif } from "@/data/ggs-beauty-promo";
 import { NempoHomeCtaBanner } from "@/components/nempo-home-cta-banner";
@@ -164,8 +165,24 @@ const GGS_PROMO_HERO_SLIDE: HeroBanner = {
   theme: "ggs",
 };
 
+/** Upacara adat Sunda dari layanan Wedding Organizer; fotonya kiriman pemilik. */
+const UPACARA_ADAT_HERO_SLIDE: HeroBanner = {
+  id: 103,
+  title: "Upacara Adat Sunda untuk hari pernikahanmu",
+  subtitle: "Wedding",
+  description: "Lengser, Ambu, dan penari menyambut pengantin. Ada tarif spesial bersama Wedding Organizer Nempo.",
+  category: "UPACARA ADAT SUNDA",
+  btn_text: "Lihat upacara adat",
+  link: "/wedding-organizer",
+  image: upacaraAdatBannerImage,
+  accent: "#B4466A",
+  sort_order: 0,
+  active: true,
+};
+
 /** Built-in Beranda slides; the key links each one to its row in Admin → Banner Beranda. */
 const BUILTIN_HERO_SLIDES = [
+  { key: "upacara-adat", slide: UPACARA_ADAT_HERO_SLIDE },
   { key: "kala-muda-welcome", slide: KALA_MUDA_WELCOME_SLIDE },
   { key: "pasar-seni", slide: PASAR_SENI_HERO_SLIDE },
   { key: "lomba", slide: LOMBA_HERO_SLIDE },
