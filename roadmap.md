@@ -247,4 +247,4 @@
 - [x] Slide upacara adat di banner utama beranda
 - [x] Formulir seperti kartu travel di halaman Event Organizer
 - [x] Formulir EO menanyakan mau acara apa dan bentuk kolaborasinya
-- [ ] Foto jeep dan wisata Tour and Travel diganti karikatur dari foto aslinya (11 foto; 1 contoh sudah dibuat di Files, menunggu persetujuan gaya dan kredit)
+- [x] Foto jeep dan wisata Tour and Travel diganti karikatur dari foto aslinya (11 foto)
