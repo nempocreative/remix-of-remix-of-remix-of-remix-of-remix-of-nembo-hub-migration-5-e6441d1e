@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
-import { ArrowRight, BedDouble, CalendarDays, CalendarCheck, Users, Minus, Plus, X, ChevronLeft, ChevronRight, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, CalendarDays, CalendarCheck, Users, ChevronLeft, ChevronRight, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
 import coverUrl from "@/assets/family-gathering-garut.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
 import { FgRundown } from "@/components/travel/fg-rundown";
-import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
+import { PesertaDrawer, batasPeserta } from "@/components/travel/peserta-drawer";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { familyGathering as fg, fgItinerary, fgBerangkatSetelahPulang, fgKota, fgLama, fgPulangSetelahBerangkat, fgRombongan, fgSaran, fgTeks, fgTeksPeserta, fgTotalPeserta, waFamilyGatheringUrl, type FgKota, type FgPeserta, type FgRombongan } from "@/data/family-gathering-garut";
 
@@ -70,7 +70,7 @@ export function FamilyGatheringGarut() {
   }, [jalan]);
   const kota = fgKota(kotaId);
   const total = fgTotalPeserta(peserta);
-  const aturPeserta = (id: keyof FgPeserta, n: number) => { setKurangPeserta(false); setPeserta((p) => ({ ...p, [id]: Math.max(0, Math.min(1000, Number.isFinite(n) ? Math.floor(n) : 0)) })); };
+  const aturPeserta = (id: keyof FgPeserta, n: number) => { setKurangPeserta(false); setPeserta((p) => ({ ...p, [id]: batasPeserta(n) })); };
   const rombongan = fgRombongan(jenis);
   // Ganti kota: pilihan tujuan dan kegiatan kota sebelumnya dikosongkan.
   const grupAktif = Math.min(grup, kota.kelompok.length - 1);
@@ -150,31 +150,7 @@ export function FamilyGatheringGarut() {
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-muted-foreground">{fg.deskripsi}</p>
       </div>
     </section>
-    <Drawer open={bukaPeserta} onOpenChange={setBukaPeserta} shouldScaleBackground={false}>
-      <DrawerContent className="mx-auto max-w-md rounded-t-3xl border-0 bg-card pb-[max(1rem,env(safe-area-inset-bottom))] text-foreground">
-        <div className="flex items-center gap-3 border-b border-border px-5 py-4">
-          <DrawerClose aria-label="Tutup" className="grid size-9 shrink-0 place-items-center rounded-full text-foreground hover:bg-secondary"><X className="size-5" /></DrawerClose>
-          <DrawerTitle className="text-lg font-extrabold tracking-wide text-brand-navy">TAMBAHKAN PESERTA</DrawerTitle>
-        </div>
-        <DrawerDescription className="sr-only">Isi jumlah peserta dewasa, anak, dan balita.</DrawerDescription>
-        <ul className="px-5">
-          {fg.usia.map((u) => { const n = peserta[u.id]; return (
-            <li key={u.id} className="flex items-center gap-3 border-b border-border py-4">
-              <span className="min-w-0 flex-1"><span className="block text-base font-bold">{u.label}</span><span className="block text-xs text-muted-foreground">{u.ket}</span></span>
-              <button type="button" aria-label={`Kurangi ${u.label}`} disabled={n <= 0} onClick={() => aturPeserta(u.id, n - 1)} className="grid size-11 shrink-0 place-items-center rounded-full bg-secondary text-foreground transition disabled:opacity-40"><Minus className="size-5" /></button>
-              <input aria-label={`Jumlah ${u.label}`} type="number" inputMode="numeric" min={0} max={1000} value={n === 0 ? "" : n} placeholder="0" onChange={(e) => aturPeserta(u.id, Number(e.target.value))} className="h-11 w-14 shrink-0 rounded-lg bg-transparent text-center text-lg font-bold text-foreground outline-hidden placeholder:text-foreground focus:bg-secondary [appearance:textfield]" />
-              <button type="button" aria-label={`Tambah ${u.label}`} disabled={n >= 1000} onClick={() => aturPeserta(u.id, n + 1)} className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-sky text-brand transition disabled:opacity-40"><Plus className="size-5" /></button>
-            </li>
-          ); })}
-        </ul>
-        <div className="px-5 pt-4">
-          <p role="status" className={`mb-3 text-center text-sm ${kurangPeserta && total < fg.minimalPeserta ? "font-semibold text-destructive" : "text-muted-foreground"}`}>
-            {total < fg.minimalPeserta ? `Isi dulu jumlah pesertanya, minimal ${fg.minimalPeserta} orang. Angkanya juga bisa diketik langsung.` : `Total ${fgTeksPeserta(peserta)}`}
-          </p>
-          <DrawerClose className="flex h-14 w-full items-center justify-center rounded-full bg-brand text-base font-bold text-primary-foreground shadow-lg">Selesai</DrawerClose>
-        </div>
-      </DrawerContent>
-    </Drawer>
+    <PesertaDrawer open={bukaPeserta} onOpenChange={setBukaPeserta} peserta={peserta} onAtur={aturPeserta} minimal={fg.minimalPeserta} kurang={kurangPeserta} />
     <section id="family-gathering" className="bg-brand-sky/40 px-5 py-8 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-6xl">
         <ol className="grid gap-3 sm:grid-cols-3">

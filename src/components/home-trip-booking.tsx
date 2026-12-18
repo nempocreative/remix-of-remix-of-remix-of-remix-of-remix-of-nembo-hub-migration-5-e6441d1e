@@ -1,11 +1,14 @@
 import { useState, type FormEvent } from "react";
-import { Building2, CalendarCheck, CalendarDays, MapPin, Minus, Mountain, Plus, Send, Trees, Users, UsersRound, Bus, Compass, type LucideIcon } from "lucide-react";
-import { familyGathering as fg, fgBerangkatSetelahPulang, fgLama, fgPulangSetelahBerangkat, type FgKota } from "@/data/family-gathering-garut";
-import { jenisPerjalanan, jenisPerjalananById, jumlahPeserta, waPerjalananUrl, type JenisPerjalanan } from "@/data/pesan-perjalanan";
+import { ArrowRight, Building2, Bus, CalendarCheck, CalendarDays, ChevronRight, Compass, MapPin, Mountain, Trees, Users, UsersRound, type LucideIcon } from "lucide-react";
+import fotoUrl from "@/assets/family-gathering-garut.webp";
+import { PesertaDrawer, batasPeserta } from "@/components/travel/peserta-drawer";
+import { familyGathering as fg, fgBerangkatSetelahPulang, fgLama, fgPulangSetelahBerangkat, fgTeksPeserta, fgTotalPeserta, type FgKota, type FgPeserta } from "@/data/family-gathering-garut";
+import { jenisPerjalanan, jenisPerjalananById, waPerjalananUrl, type JenisPerjalanan } from "@/data/pesan-perjalanan";
 
 const ikonJenis: Record<JenisPerjalanan["id"], LucideIcon> = { "family-gathering": UsersRound, "city-tour": Bus, trip: Compass };
 const ikonKota: Record<FgKota["id"], LucideIcon> = { garut: Mountain, bandung: Building2, bogor: Trees };
-const sel = "flex min-w-0 items-center gap-3 rounded-2xl border border-border bg-background px-3.5 py-2.5 transition-colors focus-within:border-brand";
+const sel = "flex min-w-0 items-center gap-3 px-4 py-3 text-left transition-colors focus-within:bg-brand-sky/60";
+const ikonSel = "size-5 shrink-0 text-brand";
 const labelSel = "block text-[11px] font-semibold leading-4 text-muted-foreground";
 const isiSel = "block h-7 w-full min-w-0 max-w-full appearance-none bg-transparent text-left text-[15px] font-bold text-foreground outline-hidden";
 
@@ -15,75 +18,81 @@ export function HomeTripBooking() {
   const [kotaId, setKotaId] = useState<FgKota["id"]>("garut");
   const [berangkat, setBerangkat] = useState("");
   const [pulang, setPulang] = useState("");
-  const [peserta, setPeserta] = useState(2);
+  const [peserta, setPeserta] = useState<FgPeserta>({ dewasa: 0, anak: 0, balita: 0 });
+  const [bukaPeserta, setBukaPeserta] = useState(false);
+  const [kurang, setKurang] = useState(false);
   const jenis = jenisPerjalananById(jenisId);
+  const total = fgTotalPeserta(peserta);
   const lama = fgLama(berangkat, pulang);
-  const kurang = peserta < jenis.minimal;
-  const aturPeserta = (n: number) => setPeserta(jumlahPeserta(n));
+  const aturPeserta = (id: keyof FgPeserta, n: number) => { setKurang(false); setPeserta((p) => ({ ...p, [id]: batasPeserta(n) })); };
   // Berangkat dan pulang saling menyesuaikan; tanggal yang sudah diisi tidak pernah terhapus oleh kolom lain.
   const gantiBerangkat = (v: string) => { setBerangkat(v); setPulang((p) => fgPulangSetelahBerangkat(v, p)); };
   const gantiPulang = (v: string) => { setPulang(v); setBerangkat((b) => fgBerangkatSetelahPulang(v, b)); };
 
   const kirim = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (kurang) return;
+    // Jumlah peserta diisi lewat lembar pilihan: kurang dari minimal membuka lembarnya.
+    if (total < jenis.minimal) { setKurang(true); setBukaPeserta(true); return; }
     window.open(waPerjalananUrl({ jenis: jenisId, kota: kotaId, berangkat, pulang, peserta }), "_blank", "noopener,noreferrer");
   };
 
   return (
-    <div>
-      <form onSubmit={kirim} aria-label="Pesan perjalanan" className="overflow-hidden rounded-3xl border border-border bg-card shadow-lg">
-        <div role="group" aria-label="Jenis perjalanan" className="grid grid-cols-3 bg-brand-navy p-1.5">
-          {jenisPerjalanan.map((j) => { const Ikon = ikonJenis[j.id]; const on = j.id === jenisId; return (
-            <button type="button" key={j.id} aria-pressed={on} onClick={() => setJenisId(j.id)} className={`flex min-w-0 flex-col items-center gap-1 rounded-2xl px-1.5 py-2.5 text-center text-[11px] font-bold leading-tight transition-colors sm:flex-row sm:justify-center sm:gap-2 sm:text-sm ${on ? "bg-card text-brand-navy shadow-sm" : "text-white/85 hover:bg-white/10"}`}>
-              <Ikon className="size-5 shrink-0" strokeWidth={1.9} /><span className="min-w-0">{j.label}</span>
-            </button>
-          ); })}
-        </div>
+    <>
+      <form onSubmit={kirim} aria-label="Pesan perjalanan" className="relative isolate overflow-hidden rounded-[28px] bg-brand-navy shadow-xl">
+        <img src={fotoUrl} alt="" width={1200} height={675} loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-brand-navy/70 via-brand/55 to-brand-navy/90" />
 
-        <div className="p-4 sm:p-5">
-          <p className="text-xs leading-5 text-muted-foreground" aria-live="polite">{jenis.ket}</p>
+        <div className="p-3 sm:p-5 lg:p-6">
+          <div role="group" aria-label="Jenis perjalanan" className="flex gap-1.5 rounded-full bg-white/15 p-1 backdrop-blur-sm sm:inline-flex">
+            {jenisPerjalanan.map((j) => { const Ikon = ikonJenis[j.id]; const on = j.id === jenisId; return (
+              <button type="button" key={j.id} aria-pressed={on} onClick={() => { setJenisId(j.id); setKurang(false); }} className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-2.5 py-2.5 text-[11px] font-bold leading-tight transition-colors sm:flex-none sm:px-5 sm:text-sm ${on ? "bg-white text-brand-navy shadow-md" : "text-white hover:bg-white/15"}`}>
+                <Ikon className="size-4 shrink-0 sm:size-[18px]" strokeWidth={2} /><span className="min-w-0">{j.label}</span>
+              </button>
+            ); })}
+          </div>
+          <p className="mt-3 px-1 text-sm font-semibold text-white drop-shadow-sm" aria-live="polite">{jenis.ket}</p>
 
-          <div className="mt-3">
-            <span className={`${labelSel} mb-1.5 flex items-center gap-1`}><MapPin className="size-3.5 text-brand" />Kota tujuan</span>
-            <div role="group" aria-label="Kota tujuan" className="grid grid-cols-3 gap-2">
+          <div className="mt-3 rounded-3xl bg-card p-3 shadow-lg sm:p-4">
+            <div className="flex items-center gap-2 px-1">
+              <MapPin className="size-4 shrink-0 text-brand" />
+              <span className="text-[11px] font-semibold text-muted-foreground">Kota tujuan</span>
+            </div>
+            <div role="group" aria-label="Kota tujuan" className="mt-2 grid grid-cols-3 gap-2">
               {fg.kota.map((k) => { const Ikon = ikonKota[k.id]; const on = k.id === kotaId; return (
-                <button type="button" key={k.id} aria-pressed={on} onClick={() => setKotaId(k.id)} className={`flex min-w-0 items-center justify-center gap-1.5 rounded-2xl border px-2 py-2.5 text-sm font-bold transition-colors ${on ? "border-brand bg-brand-sky text-brand-navy" : "border-border bg-background text-foreground hover:border-brand/50"}`}>
-                  <Ikon className="size-4 shrink-0" /><span className="min-w-0 truncate">{k.nama}</span>
+                <button type="button" key={k.id} aria-pressed={on} onClick={() => setKotaId(k.id)} className={`flex min-w-0 flex-col items-center gap-1 rounded-2xl border-2 px-2 py-2.5 text-sm font-bold transition-colors sm:flex-row sm:justify-center sm:gap-2 ${on ? "border-brand bg-brand-sky text-brand-navy" : "border-transparent bg-secondary text-foreground hover:border-brand/40"}`}>
+                  <Ikon className={`size-5 shrink-0 ${on ? "text-brand" : "text-muted-foreground"}`} /><span className="min-w-0 truncate">{k.nama}</span>
                 </button>
               ); })}
             </div>
-          </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-[1fr_1fr_1.1fr_auto] lg:gap-3">
-            <div className={sel}>
-              <CalendarDays className="hidden size-5 shrink-0 text-brand sm:block" />
-              <div className="min-w-0 flex-1"><label htmlFor="home-berangkat" className={labelSel}>Berangkat</label><input id="home-berangkat" type="date" className={isiSel} value={berangkat} onChange={(e) => gantiBerangkat(e.target.value)} /></div>
+            <div className="mt-3 grid grid-cols-2 overflow-hidden rounded-2xl border border-border lg:grid-cols-[1fr_1fr_1.3fr]">
+              <div className={`${sel} border-r border-border`}>
+                <CalendarDays className={`${ikonSel} hidden sm:block`} />
+                <div className="min-w-0 flex-1"><label htmlFor="home-berangkat" className={labelSel}>Berangkat</label><input id="home-berangkat" type="date" className={isiSel} value={berangkat} onChange={(e) => gantiBerangkat(e.target.value)} /></div>
+              </div>
+              <div className={`${sel} lg:border-r lg:border-border`}>
+                <CalendarCheck className={`${ikonSel} hidden sm:block`} />
+                <div className="min-w-0 flex-1"><label htmlFor="home-pulang" className={labelSel}>Pulang</label><input id="home-pulang" type="date" min={berangkat || undefined} className={isiSel} value={pulang} onChange={(e) => gantiPulang(e.target.value)} /></div>
+              </div>
+              <button type="button" aria-haspopup="dialog" aria-label={`Jumlah peserta: ${total ? fgTeksPeserta(peserta) : "belum diisi"}`} onClick={() => setBukaPeserta(true)} className={`${sel} col-span-2 border-t border-border hover:bg-brand-sky/60 lg:col-span-1 lg:border-t-0`}>
+                <Users className={ikonSel} />
+                <span className="min-w-0 flex-1"><span className={labelSel}>Jumlah peserta</span><span className={`block truncate text-[15px] leading-7 ${total ? "font-bold text-foreground" : kurang ? "font-semibold text-destructive" : "text-muted-foreground"}`}>{total ? fgTeksPeserta(peserta) : "Ketuk untuk mengisi"}</span></span>
+                <ChevronRight className="size-5 shrink-0 text-muted-foreground" />
+              </button>
             </div>
-            <div className={sel}>
-              <CalendarCheck className="hidden size-5 shrink-0 text-brand sm:block" />
-              <div className="min-w-0 flex-1"><label htmlFor="home-pulang" className={labelSel}>Pulang</label><input id="home-pulang" type="date" min={berangkat || undefined} className={isiSel} value={pulang} onChange={(e) => gantiPulang(e.target.value)} /></div>
-            </div>
-            <div className={`${sel} col-span-2 lg:col-span-1`}>
-              <Users className="size-5 shrink-0 text-brand" />
-              <div className="min-w-0 flex-1"><label htmlFor="home-peserta" className={labelSel}>Jumlah peserta</label><input id="home-peserta" type="number" inputMode="numeric" min={jenis.minimal} max={1000} required className={`${isiSel} [appearance:textfield]`} value={peserta === 0 ? "" : peserta} placeholder="0" onChange={(e) => aturPeserta(Number(e.target.value))} /></div>
-              <button type="button" aria-label="Kurangi peserta" disabled={peserta <= jenis.minimal} onClick={() => aturPeserta(peserta - 1)} className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-foreground transition disabled:opacity-40"><Minus className="size-4" /></button>
-              <button type="button" aria-label="Tambah peserta" disabled={peserta >= 1000} onClick={() => aturPeserta(peserta + 1)} className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-sky text-brand transition disabled:opacity-40"><Plus className="size-4" /></button>
-            </div>
-            <button type="submit" className="col-span-2 flex h-14 items-center justify-center gap-2 rounded-2xl bg-brand px-6 text-base font-bold text-primary-foreground shadow-md transition hover:-translate-y-0.5 lg:col-span-1 lg:h-auto">
-              <Send className="size-5" />Pesan via WhatsApp
+
+            <button type="submit" className="mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 text-base font-bold text-primary-foreground shadow-lg transition hover:-translate-y-0.5">
+              Pesan lewat WhatsApp<ArrowRight className="size-5" />
             </button>
-          </div>
-
-          <p role="status" className={`mt-3 text-xs leading-5 ${kurang ? "font-semibold text-destructive" : "text-muted-foreground"}`}>
-            {kurang
-              ? `${jenis.label} minimal ${jenis.minimal} orang.`
-              : lama
-                ? <><span className="mr-2 inline-block rounded-full bg-brand-sky px-2.5 py-0.5 font-bold text-brand-navy">{lama.label}</span>Tim Nempo membalas dengan rekomendasi tujuan dan penawarannya.</>
+            <p role="status" className="mt-2.5 text-center text-xs leading-5 text-muted-foreground">
+              {lama
+                ? <><span className="mr-2 inline-block rounded-full bg-brand-sky px-2.5 py-0.5 font-bold text-brand-navy">{lama.label}</span>Tim Nempo membalas dengan rekomendasi dan penawarannya.</>
                 : "Tanggal boleh dikosongkan kalau masih fleksibel."}
-          </p>
+            </p>
+          </div>
         </div>
       </form>
-    </div>
+      <PesertaDrawer open={bukaPeserta} onOpenChange={setBukaPeserta} peserta={peserta} onAtur={aturPeserta} minimal={jenis.minimal} kurang={kurang} />
+    </>
   );
 }

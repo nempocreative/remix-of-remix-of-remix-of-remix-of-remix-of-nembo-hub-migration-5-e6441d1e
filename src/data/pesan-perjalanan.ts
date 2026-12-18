@@ -1,6 +1,6 @@
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { susunPesanWa } from "@/lib/wa-message";
-import { familyGathering, fgKota, fgLama, tanggalPanjang, type FgKota } from "./family-gathering-garut";
+import { familyGathering, fgKota, fgLama, fgTeksPeserta, tanggalPanjang, type FgKota, type FgPeserta } from "./family-gathering-garut";
 
 /** Jenis perjalanan yang bisa dipesan langsung dari kartu di beranda. */
 export const jenisPerjalanan = [
@@ -10,10 +10,9 @@ export const jenisPerjalanan = [
 ] as const;
 export type JenisPerjalanan = (typeof jenisPerjalanan)[number];
 
-export type PesananPerjalanan = { jenis: JenisPerjalanan["id"]; kota: FgKota["id"]; berangkat: string; pulang: string; peserta: number };
+export type PesananPerjalanan = { jenis: JenisPerjalanan["id"]; kota: FgKota["id"]; berangkat: string; pulang: string; peserta: FgPeserta };
 
 export const jenisPerjalananById = (id: string): JenisPerjalanan => jenisPerjalanan.find((j) => j.id === id) ?? jenisPerjalanan[0];
-export const jumlahPeserta = (n: number) => (Number.isFinite(n) && n > 0 ? Math.min(1000, Math.floor(n)) : 0);
 
 /** Pesan WhatsApp dari kartu pemesanan beranda; tanpa harga, tanggal kosong ditulis fleksibel. */
 export function pesanPerjalanan(p: PesananPerjalanan): string {
@@ -32,7 +31,7 @@ export function pesanPerjalanan(p: PesananPerjalanan): string {
           ...(lama
             ? [`Berangkat: ${tanggalPanjang(p.berangkat)}`, `Pulang: ${tanggalPanjang(lama.hari > 1 ? p.pulang : p.berangkat)}`, `Durasi: ${lama.label}`]
             : ["Tanggal: Fleksibel"]),
-          `Jumlah peserta: ${jumlahPeserta(p.peserta)} orang`,
+          `Jumlah peserta: ${fgTeksPeserta(p.peserta)}`,
         ],
       },
     ],
