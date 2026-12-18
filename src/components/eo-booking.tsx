@@ -23,7 +23,7 @@ export function EoBooking() {
   return (
     <form aria-label="Konsultasi acara" onSubmit={kirim} className="rounded-3xl border border-border bg-card p-3 shadow-lg shadow-brand-navy/10 sm:p-4">
       <div className={kotakSel}>
-        <div className={`${sel} col-span-2`}>
+        <div className={`${sel} col-span-2 lg:flex-[1.7]`}>
           <PartyPopper className={ikon} />
           <div className="min-w-0 flex-1"><label htmlFor="eo-acara" className={labelSel}>Mau acara apa?</label>
             <select id="eo-acara" className={`${isiSel} cursor-pointer truncate`} value={acara} onChange={(e) => setAcara(e.target.value)}>
@@ -33,7 +33,7 @@ export function EoBooking() {
           </div>
           <ChevronDown aria-hidden className={panah} />
         </div>
-        <div className={`${sel} col-span-2`}>
+        <div className={`${sel} col-span-2 lg:flex-[1.7]`}>
           <Handshake className={ikon} />
           <div className="min-w-0 flex-1"><label htmlFor="eo-kerja-sama" className={labelSel}>Kerja samanya seperti apa?</label>
             <select id="eo-kerja-sama" className={`${isiSel} cursor-pointer truncate`} value={kerjaSama} onChange={(e) => setKerjaSama(e.target.value)}>
