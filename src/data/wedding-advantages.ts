@@ -30,7 +30,7 @@ export type WeddingAdvantage = { title: string; detail: string };
 export const weddingAdvantages: WeddingAdvantage[] = [
   {
     title: `Tim ${weddingTeamRange}`,
-    detail: "Crew disesuaikan dengan besar acara. Rundown, vendor, dan alur tamu dikoordinasi sampai acara selesai.",
+    detail: "Crew disesuaikan dengan besar acara. Rundown, pengisi acara, dan alur tamu dikoordinasi sampai acara selesai.",
   },
   {
     title: `Mulai ${weddingPriceFrom}`,
@@ -42,7 +42,7 @@ export const weddingAdvantages: WeddingAdvantage[] = [
   },
   {
     title: `Hemat ${weddingAdatSavingRupiah} tarif adat`,
-    detail: "Tarif spesial WO pada dua format pertunjukan adat Sunda dari vendor rekanan.",
+    detail: "Tarif spesial WO pada dua format pertunjukan adat Sunda.",
   },
   {
     title: `Konten pernikahan mulai ${weddingContentFrom}`,

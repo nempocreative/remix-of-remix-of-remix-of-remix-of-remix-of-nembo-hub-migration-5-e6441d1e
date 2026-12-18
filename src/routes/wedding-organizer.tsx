@@ -5,7 +5,7 @@ export const Route = createFileRoute("/wedding-organizer")({
   head: () => ({
     meta: [
       { title: "Wedding Organizer Nempo.id — Paket WO & Adat Sunda" },
-      { name: "description", content: "Paket Wedding Organizer Nempo.id Essential, Signature, dan Premium. Pilihan adat Sunda, tarif khusus vendor rekanan, dan simulasi biaya pernikahan." },
+      { name: "description", content: "Paket Wedding Organizer Nempo.id Essential, Signature, dan Premium. Pilihan adat Sunda, tarif khusus upacara adat, dan simulasi biaya pernikahan." },
       { property: "og:title", content: "Wedding Organizer Nempo.id — Paket WO & Adat Sunda" },
       { property: "og:description", content: "Pilih paket WO Nempo.id mulai Rp2.500.000 dengan pilihan adat Sunda dan rincian biaya sesuai kebutuhan acara." },
       { property: "og:type", content: "website" },

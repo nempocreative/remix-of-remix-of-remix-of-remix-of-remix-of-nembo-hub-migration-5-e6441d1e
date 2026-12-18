@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Heart, Check, ArrowRight, Users, Music, Plus, Minus, Flower2, Gem, PartyPopper, HeartHandshake } from "lucide-react";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { WCC_PACKAGES, WCC_ADDONS, WCC_TRANSPORT_NOTE } from "@/data/wedding-content-creator";
-import { weddingPackages, weddingAdatOptions, weddingTotal, weddingRupiah, weddingVendorNote, weddingAdatNote } from "@/data/wedding-packages";
+import { weddingPackages, weddingAdatOptions, weddingTotal, weddingRupiah, weddingScopeNote, weddingAdatNote } from "@/data/wedding-packages";
+import { WeddingBooking } from "@/components/wedding-booking";
 import { weddingAdvantages } from "@/data/wedding-advantages";
 import adatLengser from "@/assets/wedding-adat/penari-lengser-pelaminan.webp";
 import adatAmbu from "@/assets/wedding-adat/ambu-menari-di-depan-tamu.webp";
@@ -22,9 +23,9 @@ const fotoAdat = [
 ];
 
 const faqs = [
-  { q: "Apakah dekorasi, catering, dan MUA sudah termasuk?", a: weddingVendorNote },
+  { q: "Apakah dekorasi, catering, dan MUA sudah termasuk?", a: weddingScopeNote },
   { q: "Paket mana yang termasuk undangan digital dan alat sawer?", a: "Signature dan Premium termasuk undangan digital dan alat sawer gratis. Pada Essential, keduanya tidak termasuk." },
-  { q: "Siapa yang menyediakan layanan adat Sunda?", a: "Layanan adat disediakan vendor rekanan. Jadwal, durasi, dan kebutuhan teknis dikonfirmasi sebelum pemesanan." },
+  { q: "Siapa yang menyediakan layanan adat Sunda?", a: "Layanan adat disediakan tim seni rekanan Nempo. Jadwal, durasi, dan kebutuhan teknis dikonfirmasi sebelum pemesanan." },
   { q: "Apakah simulasi biaya merupakan harga final?", a: weddingAdatNote },
 ];
 
@@ -56,7 +57,7 @@ export default function WeddingOrganizerPage() {
               <span className="mt-1 block text-wed-rose sm:ml-2 sm:inline">Wedding Organizer</span>
             </h1>
             <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-wed-ink/75 sm:text-sm">
-              Semua paket berfokus pada manajemen dan koordinasi acara oleh tim WO Nempo. Pilih dukungan yang sesuai kebutuhan, dengan pilihan adat Sunda dari vendor rekanan.
+              Semua paket berfokus pada manajemen dan koordinasi acara oleh tim WO Nempo. Pilih dukungan yang sesuai kebutuhan, dengan pilihan upacara adat Sunda.
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg" className="wed-sticker rounded-full bg-wed-rose px-7 text-primary-foreground hover:bg-wed-rose/90">
@@ -94,6 +95,11 @@ export default function WeddingOrganizerPage() {
             ))}
           </div>
         </div>
+
+        {/* ── FORMULIR ── */}
+        <section id="formulir" className="mx-auto max-w-5xl scroll-mt-24 px-4 pt-6 sm:px-6">
+          <WeddingBooking paket={pkg} onPaket={setPkg} />
+        </section>
 
         {/* ── KEUNGGULAN ── */}
         <section id="keunggulan" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-12">
@@ -174,14 +180,14 @@ export default function WeddingOrganizerPage() {
               <a href={NEMPO_CONSULT_URL} target="_blank" rel="noopener noreferrer">Konsultasi {selected.name} <ArrowRight /></a>
             </Button>
           </article>
-          <p className="mt-5 text-xs leading-relaxed text-wed-ink/70">{weddingVendorNote}</p>
+          <p className="mt-5 text-xs leading-relaxed text-wed-ink/70">{weddingScopeNote}</p>
         </section>
 
         {/* ── ADAT SUNDA ── */}
         <section className="relative bg-card px-6 py-12">
           <Flower2 className="wed-float-slow absolute right-[8%] top-8 h-10 w-10 text-wed-rose/20" aria-hidden />
           <div className="mx-auto max-w-5xl">
-            <Head eyebrow="Vendor Rekanan · Adat Sunda" title="Pilihan untuk hari istimewa" note="ada tarif spesial lho" />
+            <Head eyebrow="Upacara Adat Sunda" title="Pilihan untuk hari istimewa" note="ada tarif spesial lho" />
             <p className="mb-7 text-sm leading-relaxed text-wed-ink/70">Dua format pertunjukan adat dengan tarif spesial untuk klien Wedding Organizer Nempo.</p>
             <ul aria-label="Foto upacara adat Sunda" className="mb-9 grid grid-cols-2 gap-3 md:grid-cols-3">
               {fotoAdat.map((f, i) => (
@@ -258,7 +264,7 @@ export default function WeddingOrganizerPage() {
         {/* ── COMBINATION TABLE ── */}
         <section className="mx-auto max-w-5xl px-6 py-12">
           <Head eyebrow="WO + Adat Sunda" title="Total kombinasi" note="tinggal pilih kombinasinya" />
-          <p className="mb-6 text-sm text-wed-ink/70">Paket WO digabungkan dengan tarif khusus vendor adat.</p>
+          <p className="mb-6 text-sm text-wed-ink/70">Paket WO digabungkan dengan tarif khusus upacara adat.</p>
           <div className="wed-sticker overflow-hidden rounded-3xl border-2 border-wed-rose/25 bg-card">
             <table className="w-full table-fixed text-left text-xs sm:text-sm">
               <caption className="sr-only">Simulasi biaya paket WO dan adat Sunda</caption>
@@ -283,7 +289,7 @@ export default function WeddingOrganizerPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-xs leading-relaxed text-wed-ink/70">Biaya WO mencakup manajemen; vendor independen tidak termasuk kecuali disepakati terpisah. Tarif adat dan total akhir perlu dikonfirmasi kembali sesuai ketersediaan, jadwal, durasi, transportasi, serta kebutuhan teknis.</p>
+          <p className="mt-4 text-xs leading-relaxed text-wed-ink/70">Biaya WO mencakup manajemen; dekorasi, catering, MUA, dokumentasi, dan hiburan tidak termasuk kecuali disepakati terpisah. Tarif adat dan total akhir perlu dikonfirmasi kembali sesuai ketersediaan, jadwal, durasi, transportasi, serta kebutuhan teknis.</p>
         </section>
 
         {/* ── FAQ ── */}

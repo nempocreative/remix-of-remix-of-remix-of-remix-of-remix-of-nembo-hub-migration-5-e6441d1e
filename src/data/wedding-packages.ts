@@ -3,19 +3,19 @@ export const weddingPackages = [
   {
     name: "Essential", price: 2500000, team: 4,
     intro: "Koordinasi inti untuk hari yang tertata.",
-    items: ["Konsultasi dan koordinasi persiapan", "Penyusunan rundown acara", "Koordinasi vendor dan briefing", "Koordinasi pada hari-H"],
+    items: ["Konsultasi dan koordinasi persiapan", "Penyusunan rundown acara", "Koordinasi pengisi acara dan briefing", "Koordinasi pada hari-H"],
     digitalInvitationAndSawer: false,
   },
   {
     name: "Signature", price: 4000000, team: 6,
     intro: "Ruang koordinasi lebih luas untuk keluarga dan tamu.",
-    items: ["Semua layanan Essential", "Koordinasi vendor lebih detail", "Koordinasi keluarga, tamu, dan alur acara", "PIC khusus lapangan", "Persiapan teknis dan evaluasi rundown"],
+    items: ["Semua layanan Essential", "Koordinasi pengisi acara lebih detail", "Koordinasi keluarga, tamu, dan alur acara", "PIC khusus lapangan", "Persiapan teknis dan evaluasi rundown"],
     digitalInvitationAndSawer: true,
   },
   {
     name: "Premium", price: 6000000, team: 8,
     intro: "Pengawasan menyeluruh dari persiapan hingga acara selesai.",
-    items: ["Semua layanan Signature", "Timeline persiapan menyeluruh", "Koordinasi vendor lintas divisi", "Koordinasi keluarga dan tamu VIP", "Pengawasan rundown dari awal hingga akhir", "PIC utama dan PIC lapangan"],
+    items: ["Semua layanan Signature", "Timeline persiapan menyeluruh", "Koordinasi lintas divisi", "Koordinasi keluarga dan tamu VIP", "Pengawasan rundown dari awal hingga akhir", "PIC utama dan PIC lapangan"],
     digitalInvitationAndSawer: true,
   },
 ] as const;
@@ -43,5 +43,5 @@ export function weddingRupiah(value: number) {
   return `Rp${value.toLocaleString("id-ID")}`;
 }
 
-export const weddingVendorNote = "Harga WO mencakup layanan manajemen, bukan vendor independen seperti dekorasi, catering, MUA, dokumentasi, atau hiburan—kecuali disepakati terpisah.";
-export const weddingAdatNote = "Tarif spesial berlaku untuk klien WO yang memilih salah satu dari dua opsi adat. Harga, ketersediaan vendor, jadwal, durasi, transportasi, dan kebutuhan teknis perlu dikonfirmasi kembali dengan vendor rekanan.";
+export const weddingScopeNote = "Harga WO mencakup layanan manajemen, belum termasuk dekorasi, catering, MUA, dokumentasi, atau hiburan—kecuali disepakati terpisah.";
+export const weddingAdatNote = "Tarif spesial berlaku untuk klien WO yang memilih salah satu dari dua opsi adat. Harga, ketersediaan, jadwal, durasi, transportasi, dan kebutuhan teknis perlu dikonfirmasi kembali sebelum pemesanan.";
