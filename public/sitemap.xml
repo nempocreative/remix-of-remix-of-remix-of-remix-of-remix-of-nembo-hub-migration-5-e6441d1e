@@ -11,7 +11,7 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://nempo.id/opengraph.jpg</image:loc>
-      <image:title>Nempo.id — Event, Wedding & Layanan Kreatif</image:title>
+      <image:title>Nempo.id — Event, Wedding &amp; Layanan Kreatif</image:title>
       <image:caption>Temukan wisata alam, kuliner khas, penginapan, dan event budaya terbaik di Jawa Barat.</image:caption>
     </image:image>
   </url>
@@ -114,7 +114,7 @@
     <priority>0.5</priority>
   </url>
 
-  <!-- Sewa Mobil & Transportasi -->
+  <!-- Sewa Mobil &amp; Transportasi -->
   <url>
     <loc>https://nempo.id/transportasi</loc>
     <lastmod>2026-05-13</lastmod>
