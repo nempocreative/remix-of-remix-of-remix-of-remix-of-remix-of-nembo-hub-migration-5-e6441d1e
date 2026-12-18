@@ -33,7 +33,7 @@ export const mainNavItems = [
   { id: "design-creative", href: "/design-creative", label: "Design Creative", icon: Lightbulb, color: "#D97706", bg: "#FEF3C7" },
   { id: "talent-management", href: "/talent", label: "Talent Management", icon: NavTalentIcon, color: "#8B5CF6", bg: "#EDE9FE" },
   { id: "business-system", href: "/business-system", label: "Business System", icon: Building2, color: "#0F766E", bg: "#CCFBF1" },
-  { id: "nempo-community", href: "/komunitas", label: "Nempo Community", icon: Users, color: "#2563EB", bg: "#DBEAFE" },
+  { id: "nempo-community", href: "/komunitas", label: "Community", icon: Users, color: "#2563EB", bg: "#DBEAFE" },
   { id: "merchandise-komunitas", href: "/merchandise", label: "Merchandise Komunitas", icon: Shirt, color: "#A62F78", bg: "#FCE7F3" },
   { id: "produk-custom", href: "/produk-custom", label: "Produk Custom", icon: Package, color: "#087C70", bg: "#D9F0ED" },
   { id: "year-book", href: "/year-book", label: "Momen Digital", icon: GraduationCap, color: "#2B3FD8", bg: "#E4E9FF" },

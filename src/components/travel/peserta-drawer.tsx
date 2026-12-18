@@ -12,13 +12,13 @@ export function PesertaDrawer({ open, onOpenChange, peserta, onAtur, minimal, ku
   const total = fgTotalPeserta(peserta);
   return (
     <Drawer open={open} onOpenChange={onOpenChange} shouldScaleBackground={false}>
-      <DrawerContent className="mx-auto max-w-md rounded-t-3xl border-0 bg-card pb-[max(1rem,env(safe-area-inset-bottom))] text-foreground">
+      <DrawerContent className="mx-auto max-h-dvh max-w-md rounded-t-3xl border-0 bg-card pb-[max(1rem,env(safe-area-inset-bottom))] text-foreground">
         <div className="flex items-center gap-3 border-b border-border px-5 py-4">
           <DrawerClose aria-label="Tutup" className="grid size-9 shrink-0 place-items-center rounded-full text-foreground hover:bg-secondary"><X className="size-5" /></DrawerClose>
           <DrawerTitle className="text-lg font-extrabold tracking-wide text-brand-navy">TAMBAHKAN PESERTA</DrawerTitle>
         </div>
         <DrawerDescription className="sr-only">Isi jumlah peserta dewasa, anak, dan balita.</DrawerDescription>
-        <ul className="px-5">
+        <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5">
           {fg.usia.map((u) => { const n = peserta[u.id]; return (
             <li key={u.id} className="flex items-center gap-3 border-b border-border py-4">
               <span className="min-w-0 flex-1"><span className="block text-base font-bold">{u.label}</span><span className="block text-xs text-muted-foreground">{u.ket}</span></span>

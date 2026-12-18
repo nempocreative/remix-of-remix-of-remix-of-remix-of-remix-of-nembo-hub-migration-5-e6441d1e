@@ -84,13 +84,13 @@ export function KegiatanSlider({ photos }: { photos: KegiatanPhoto[] }) {
                     {String(i + 1).padStart(2, "0")}/{String(n).padStart(2, "0")}
                   </span>
                   <div className="absolute inset-x-0 bottom-0 p-4">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#f4b6d8]">Nempo Community · Kegiatan</p>
+                    <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#f4b6d8]">Nempo Community × Kala Muda · Kegiatan</p>
                     <h3 className="mt-1 text-lg font-black leading-tight text-white">{p.caption}</h3>
                   </div>
                 </div>
                 {/* card footer like a crew pass */}
                 <div className="flex items-center justify-between px-2 pb-1 pt-2.5">
-                  <span className="text-[10px] font-black uppercase tracking-[0.18em] text-white">Nempo Community</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.18em] text-white">Nempo Community × Kala Muda</span>
                   <span className="flex gap-[2px]" aria-hidden>
                     {[3, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2].map((w, k) => (
                       <span key={k} className="h-3.5 bg-white/60" style={{ width: w }} />

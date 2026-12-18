@@ -2,7 +2,7 @@ import { openRegions } from "@/data/community-recruitment";
 import welcomeVideoPosterUrl from "@/assets/videos/kala-muda-welcome-poster.webp";
 
 /**
- * Beranda carousel slide that plays the Nempo Community welcome video.
+ * Beranda carousel slide that plays the Nempo Community × Kala Muda welcome video.
  * The copy sits on top of the video like every other banner slide.
  */
 export interface KalaMudaWelcomeSlide {

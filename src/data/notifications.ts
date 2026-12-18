@@ -29,7 +29,7 @@ export const notificationItems: NotificationItem[] = [
   {
     id: 1,
     type: "update",
-    title: "Ayo join Nempo Community!",
+    title: "Ayo join Nempo Community × Kala Muda!",
     message:
       "Open recruitment dibuka buat pelajar, mahasiswa, dan umum — tanpa biaya pendaftaran. Isi formulirnya sebentar, nanti tim Nempo nyapa kamu lewat WhatsApp.",
     href: "/recruitment",

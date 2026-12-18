@@ -52,7 +52,7 @@ describe("formulir recruitment", () => {
 
   it.each([...openRegions])("meneruskan wilayah %s ke pesan pendaftaran WhatsApp", (region) => {
     const url = new URL(applicationWaUrl({ ...sample, region }));
-    expect(url.searchParams.get("text")?.split("\n")).toContain(`Wilayah Nempo Community: ${region}`);
+    expect(url.searchParams.get("text")?.split("\n")).toContain(`Wilayah Nempo Community × Kala Muda: ${region}`);
   });
 
   it("pilihan minat persis seperti yang diminta", () => {
@@ -90,9 +90,9 @@ describe("formulir recruitment", () => {
 
   it("pesan WhatsApp tersusun per bagian: judul, data diri, pilihan, cerita", () => {
     const lines = buildApplicationMessage({ ...sample, region: "Garut", hobby: "Musik" }).split("\n");
-    expect(lines[0]).toBe("*PENDAFTARAN NEMPO COMMUNITY*");
+    expect(lines[0]).toBe("*PENDAFTARAN NEMPO COMMUNITY × KALA MUDA*");
     const at = (text: string) => lines.findIndex((line) => line.startsWith(text));
-    const order = ["*Data diri*", "Nama:", "WhatsApp:", "Email:", "*Pilihan*", "Wilayah Nempo Community:", "Asal:", "Minat:", "Hobi:", "*Cerita singkat*"].map(at);
+    const order = ["*Data diri*", "Nama:", "WhatsApp:", "Email:", "*Pilihan*", "Wilayah Nempo Community × Kala Muda:", "Asal:", "Minat:", "Hobi:", "*Cerita singkat*"].map(at);
     expect(order.every((index) => index >= 0)).toBe(true);
     expect(order).toEqual([...order].sort((x, y) => x - y));
     for (const heading of ["*Data diri*", "*Pilihan*", "*Cerita singkat*"]) {

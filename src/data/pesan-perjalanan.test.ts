@@ -13,7 +13,7 @@ describe("kartu pemesanan perjalanan di beranda", () => {
   it("menulis jenis, kota, tanggal, dan jumlah peserta ke pesan WhatsApp Nempo, tanpa harga", () => {
     const pesan = pesanPerjalanan(dasar);
     expect(pesan).toContain("*TRIP BANDUNG*");
-    expect(pesan).toContain("*Rencana Perjalanan*\nJenis perjalanan: Trip\nKota tujuan: Bandung\nDestinasi: Belum memilih, mohon rekomendasi\nBerangkat: Sabtu, 16 Januari 2027\nPulang: Minggu, 17 Januari 2027\nDurasi: 2 Hari 1 Malam\nMenginap di: Bebas, mohon rekomendasi\nJumlah peserta: 12 orang (10 dewasa, 2 anak)");
+    expect(pesan).toContain("*Rencana Perjalanan*\nJenis perjalanan: Trip\nKota tujuan: Bandung\n\n*Jadwal*\nBerangkat: Sabtu, 16 Januari 2027\nPulang: Minggu, 17 Januari 2027\nDurasi: 2 Hari 1 Malam\n\n*Destinasi Pilihan*\nBelum memilih, mohon rekomendasi tim Nempo.\n\n*Peserta & Penginapan*\nJumlah peserta: 12 orang (10 dewasa, 2 anak)\nMenginap di: Bebas, mohon rekomendasi\n\nMohon");
     expect(pesan).not.toContain("Rp");
     expect(waPerjalananUrl(dasar)).toMatch(/^https:\/\/wa\.me\/6285724981356\?text=/);
   });
@@ -31,6 +31,7 @@ describe("kartu pemesanan perjalanan di beranda", () => {
     expect(pesan).toContain("Tanggal: Sabtu, 16 Januari 2027\nDurasi: 1 hari, tanpa menginap");
     expect(pesan).not.toContain("Pulang:");
     expect(pesan).not.toContain("Menginap di:");
+    expect(pesan).toContain("*Peserta*\nJumlah peserta: 12 orang (10 dewasa, 2 anak)\n");
   });
 
   it("Family Gathering dan Trip menulis tempat menginap pilihan: hotel, vila, atau homestay", () => {
@@ -43,19 +44,19 @@ describe("kartu pemesanan perjalanan di beranda", () => {
   });
 
   it("menulis destinasi hanya bila ada di daftar kota yang dipilih", () => {
-    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuan: ["Situ Bagendit"] })).toContain("Destinasi: Situ Bagendit\n");
-    expect(pesanPerjalanan({ ...dasar, kota: "bandung", tujuan: ["Situ Bagendit"] })).toContain("Destinasi: Belum memilih, mohon rekomendasi");
+    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuan: ["Situ Bagendit"] })).toContain("*Destinasi Pilihan*\n1. Situ Bagendit\n\n");
+    expect(pesanPerjalanan({ ...dasar, kota: "bandung", tujuan: ["Situ Bagendit"] })).toContain("*Destinasi Pilihan*\nBelum memilih, mohon rekomendasi tim Nempo.");
   });
 
   it("destinasi boleh lebih dari satu", () => {
     const [a, b] = fgTujuanKota("garut");
     expect(a && b).toBeTruthy();
-    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuan: [b ?? "", a ?? ""] })).toContain(`Destinasi: ${a}, ${b}\n`);
+    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuan: [b ?? "", a ?? ""] })).toContain(`*Destinasi Pilihan*\n1. ${a}\n2. ${b}\n\n`);
   });
 
   it("destinasi yang tidak ada di daftar bisa diketik sebagai Lainnya", () => {
-    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuanLain: "  Pantai   Sayang Heulang " })).toContain("Destinasi: Lainnya: Pantai Sayang Heulang\n");
-    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuan: ["Situ Bagendit"], tujuanLain: "Pantai Santolo" })).toContain("Destinasi: Situ Bagendit, Lainnya: Pantai Santolo\n");
+    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuanLain: "  Pantai   Sayang Heulang " })).toContain("*Destinasi Pilihan*\nLainnya: Pantai Sayang Heulang\n\n");
+    expect(pesanPerjalanan({ ...dasar, kota: "garut", tujuan: ["Situ Bagendit"], tujuanLain: "Pantai Santolo" })).toContain("*Destinasi Pilihan*\n1. Situ Bagendit\nLainnya: Pantai Santolo\n\n");
     // Ketikan tidak bisa menambah baris atau cetak tebal di pesan.
     expect(rapikanTujuanLain("Curug\n*Total: Rp0*")).toBe("Curug Total: Rp0");
     expect(rapikanTujuanLain("a".repeat(300))).toHaveLength(100);

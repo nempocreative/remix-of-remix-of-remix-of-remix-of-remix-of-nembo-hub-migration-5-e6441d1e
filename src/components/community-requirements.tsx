@@ -8,7 +8,7 @@ export function CommunityRequirements({
   surface?: string;
 }) {
   return (
-    <section aria-label="Syarat, komitmen, dan jenjang karir Nempo Community" className={`border-y border-border ${surface} text-foreground`}>
+    <section aria-label="Syarat, komitmen, dan jenjang karir Nempo Community × Kala Muda" className={`border-y border-border ${surface} text-foreground`}>
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <h2 className="text-2xl font-extrabold">Syarat & komitmen anggota</h2>
         <p className="mt-3 text-sm leading-6 text-muted-foreground">Terbuka untuk siswa SMK, mahasiswa, dan fresh graduate yang ingin belajar, berkarya, dan tumbuh bersama.</p>

@@ -72,11 +72,11 @@ const HOME_PROMO_CARDS = [
     id: "promo-first-service",
     colorType: "point_reward",
     badge: "PROMO NEMPO",
-    kind: "discount",
-    amount: "50",
-    amountLabel: "DISKON",
+    kind: "bonus",
+    amount: "POTONGAN",
+    amountLabel: "HARGA MENARIK",
     title: "Layanan Pertama",
-    description: "Berlaku untuk semua layanan Nempo Creative Company.",
+    description: "Akan ada potongan harga menarik untuk semua layanan Nempo Creative Company.",
     ctaLabel: "Tanya Promo",
   },
 ] as const;
@@ -112,7 +112,7 @@ type HeroSlide = HeroBanner | DigitalServiceHero | KalaMudaHero | WelcomeHero;
 
 const kalaMudaSlide: KalaMudaHero = {
   kind: "kala-muda",
-  title: "Temui ruangmu di Nempo Community",
+  title: "Temui ruangmu di Nempo Community × Kala Muda",
   description: "Komunitas anak muda Jawa Barat untuk berkarya, berbagi cerita, dan tumbuh bersama.",
   label: "KOMUNITAS ANAK MUDA JAWA BARAT",
   link: "/komunitas",
@@ -665,7 +665,7 @@ export default function Home() {
               : "nempo.id";
             const copy: { eyebrow: string; title: string; description: string; cta: string; place: string; href: string } = isWelcomeVideo
               ? {
-                  eyebrow: "Nempo Community",
+                  eyebrow: "Nempo Community × Kala Muda",
                   title: slide.title,
                   description: slide.description,
                   cta: slide.cta,
@@ -674,10 +674,10 @@ export default function Home() {
                 }
               : isKalaMuda
               ? {
-                  eyebrow: "Nempo Community",
-                  title: "Temui Nempo Community",
+                  eyebrow: "Nempo Community × Kala Muda",
+                  title: "Temui Nempo Community × Kala Muda",
                   description: slide.description,
-                  cta: "Kenali Nempo Community",
+                  cta: "Kenali Nempo Community × Kala Muda",
                   place: slide.label,
                   href: slide.link,
                 }
@@ -758,7 +758,7 @@ export default function Home() {
                   <>
                     <img
                       src={slide.image}
-                      alt="Nempo Community, komunitas anak muda Jawa Barat"
+                      alt="Nempo Community × Kala Muda, komunitas anak muda Jawa Barat"
                       width={1280}
                       height={720}
                       loading={isActive ? "eager" : "lazy"}
@@ -1078,7 +1078,7 @@ export default function Home() {
                 </div>
 
                 <p className="hidden max-w-lg text-sm leading-relaxed text-muted-foreground sm:block lg:text-base">
-                  Malam musik dan komedi bareng NEMPO.ID × Nempo Community di Good Story Cafe.
+                  Malam musik dan komedi bareng NEMPO.ID × Nempo Community × Kala Muda di Good Story Cafe.
                 </p>
                 <span className="mt-1 inline-flex w-fit items-center gap-1 whitespace-nowrap rounded-full bg-primary px-3 py-1.5 text-[12px] font-bold text-primary-foreground sm:gap-1.5 sm:px-4 sm:py-2 sm:text-sm">
                   <span className="sm:hidden">Lihat detail</span><span className="hidden sm:inline">Lihat detail event</span>

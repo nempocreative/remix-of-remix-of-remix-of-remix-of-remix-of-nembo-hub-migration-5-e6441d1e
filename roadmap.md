@@ -10,8 +10,11 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [x] 18 Des 2026: Nama komunitas diganti menjadi "Nempo Community × Kala Muda" di semua tempat; nama menu cukup "Community".
+- [x] 18 Des 2026: Kartu promo "Layanan Pertama" di beranda: bukan diskon 50%, ganti "akan ada potongan harga menarik".
+- [x] 18 Des 2026: Pesan WhatsApp dari form Family Gathering, City Tour, dan Trip disusun rapi.
 - [x] 18 Des 2026: Teks pengantar "Kumpul keluarga besar, kantor, atau komunitas..." dihapus dari halaman Family Gathering.
-- [ ] 18 Des 2026: Uji presisi form perjalanan (beranda + Family Gathering) di banyak ukuran layar.
+- [x] 18 Des 2026: Uji presisi form perjalanan (beranda + Family Gathering) di banyak ukuran layar.
 - [x] 18 Des 2026: Isian data di atas halaman Family Gathering disamakan gayanya dengan kartu pemesanan beranda; foto atas diperpendek.
 - [x] 18 Des 2026: Kartu pemesanan beranda: tiga jenis perjalanan dibedakan isiannya, destinasi dipilih lewat dropdown, dan pilihan menginap (hotel, vila, homestay).
 - [x] 18 Des 2026: Kartu pemesanan beranda dipercantik; jumlah peserta diisi lewat lembar Dewasa/Anak/Balita seperti di halaman Family Gathering.

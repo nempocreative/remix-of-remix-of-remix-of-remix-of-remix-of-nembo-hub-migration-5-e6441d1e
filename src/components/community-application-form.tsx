@@ -93,7 +93,7 @@ const labelClass =
   "mb-1.5 block text-xs font-bold uppercase tracking-[0.08em] text-[#5f5578]";
 
 /**
- * Formulir open recruitment Nempo Community. Satu sumber untuk halaman
+ * Formulir open recruitment Nempo Community × Kala Muda. Satu sumber untuk halaman
  * Komunitas dan halaman Recruitment supaya pengisiannya selalu sama.
  *
  * Alur: isian divalidasi, lalu WhatsApp resmi Nempo dibuka dengan pesan
@@ -287,7 +287,7 @@ export function CommunityApplicationForm() {
               )}
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="community_region" className={labelClass}>Wilayah Nempo Community</label>
+              <label htmlFor="community_region" className={labelClass}>Wilayah Nempo Community × Kala Muda</label>
               <Select value={form.region} onValueChange={(value) => updateField("region", value)}>
                 <SelectTrigger id="community_region" className="h-12 rounded-2xl border-[#d8def5] bg-white px-4 text-sm text-[#37215b] shadow-none focus:border-[#a62f78] focus:ring-2 focus:ring-[#a62f78]/15 data-[placeholder]:text-[#a8a6c2]">
                   <SelectValue placeholder="Pilih wilayah" />

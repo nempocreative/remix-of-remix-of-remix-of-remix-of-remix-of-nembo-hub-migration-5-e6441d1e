@@ -44,8 +44,8 @@ export function HomeTripBooking() {
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
           <div role="group" aria-label="Jenis perjalanan" className="flex gap-1 rounded-full bg-brand-sky p-1">
             {jenisPerjalanan.map((j) => { const Ikon = ikonJenis[j.id]; const on = j.id === jenisId; return (
-              <button type="button" key={j.id} aria-pressed={on} onClick={() => { setJenisId(j.id); setKurang(false); }} className={`flex h-9 flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-bold transition-colors sm:px-4 sm:text-sm ${on ? "bg-brand text-primary-foreground shadow-sm" : "text-brand-navy hover:bg-card"}`}>
-                <Ikon className="size-4 shrink-0" strokeWidth={2} />{j.label}
+              <button type="button" key={j.id} aria-pressed={on} onClick={() => { setJenisId(j.id); setKurang(false); }} className={`flex h-9 min-w-0 flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-xs min-[400px]:px-3 font-bold transition-colors sm:px-4 sm:text-sm ${on ? "bg-brand text-primary-foreground shadow-sm" : "text-brand-navy hover:bg-card"}`}>
+                <Ikon className="hidden size-4 shrink-0 min-[400px]:block" strokeWidth={2} />{j.label}
               </button>
             ); })}
           </div>
@@ -114,7 +114,7 @@ export function HomeTripBooking() {
           )}
           <button type="button" aria-haspopup="dialog" aria-label={`Jumlah peserta: ${total ? fgTeksPeserta(peserta) : "belum diisi"}`} onClick={() => setBukaPeserta(true)} className={`${sel} hover:bg-brand-sky`}>
             <Users className={`${ikonSel} hidden sm:block`} />
-            <span className="min-w-0 flex-1"><span className={labelSel}>Jumlah peserta</span><span className={`${nilaiSel} ${total ? "font-bold text-foreground" : kurang ? "font-semibold text-destructive" : "text-muted-foreground"}`}>{total ? fgTeksPeserta(peserta) : "Isi jumlah"}</span></span>
+            <span className="min-w-0 flex-1"><span className={labelSel}>Peserta</span><span className={`${nilaiSel} ${total ? "font-bold text-foreground" : kurang ? "font-semibold text-destructive" : "text-muted-foreground"}`}>{total ? fgTeksPeserta(peserta) : "Isi jumlah"}</span></span>
             <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
           </button>
         </div>

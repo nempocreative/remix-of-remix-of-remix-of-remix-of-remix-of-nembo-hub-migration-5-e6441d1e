@@ -30,33 +30,36 @@ export function tujuanPerjalanan(p: Pick<PesananPerjalanan, "kota" | "tujuan" | 
 
 export const jenisPerjalananById = (id: string): JenisPerjalanan => jenisPerjalanan.find((j) => j.id === id) ?? jenisPerjalanan[0];
 
-/** Pesan WhatsApp dari kartu pemesanan beranda; tanpa harga, tanggal kosong ditulis fleksibel. */
+/** Pesan WhatsApp dari kartu pemesanan beranda, dibagi per bagian: rencana, jadwal, destinasi bernomor, peserta dan penginapan; tanpa harga, tanggal kosong ditulis fleksibel. */
 export function pesanPerjalanan(p: PesananPerjalanan): string {
   const jenis = jenisPerjalananById(p.jenis);
   const kota = fgKota(p.kota);
   const lama = jenis.sehari ? null : fgLama(p.berangkat, p.pulang);
-  // Hanya tempat menginap yang memang ada di daftar yang ikut tertulis.
-  const tujuan = tujuanPerjalanan(p);
+  // Hanya destinasi dari daftar kota itu dan tempat menginap yang memang ada di daftar yang ikut tertulis.
+  const tujuan = fgTujuanKota(p.kota).filter((n) => p.tujuan.includes(n));
+  const lain = rapikanTujuanLain(p.tujuanLain);
   const menginap = pilihanMenginap.find((m) => m === p.menginap);
-  const tanggal = jenis.sehari
-    ? [p.berangkat ? `Tanggal: ${tanggalPanjang(p.berangkat)}` : "Tanggal: Fleksibel", "Durasi: 1 hari, tanpa menginap"]
-    : lama
-      ? [`Berangkat: ${tanggalPanjang(p.berangkat)}`, `Pulang: ${tanggalPanjang(lama.hari > 1 ? p.pulang : p.berangkat)}`, `Durasi: ${lama.label}`]
-      : ["Tanggal: Fleksibel"];
+  const pakaiMenginap = jenis.menginap && (!lama || lama.hari > 1);
   return susunPesanWa({
     judul: `${jenis.label} ${kota.nama}`,
     salam: `Halo Nempo, saya ingin pesan ${jenis.label} ke ${kota.nama}.`,
     bagian: [
+      { judul: "Rencana Perjalanan", baris: [`Jenis perjalanan: ${jenis.label}`, `Kota tujuan: ${kota.nama}`] },
       {
-        judul: "Rencana Perjalanan",
-        baris: [
-          `Jenis perjalanan: ${jenis.label}`,
-          `Kota tujuan: ${kota.nama}`,
-          `Destinasi: ${tujuan.length ? tujuan.join(", ") : "Belum memilih, mohon rekomendasi"}`,
-          ...tanggal,
-          jenis.menginap && (!lama || lama.hari > 1) && `Menginap di: ${menginap ?? "Bebas, mohon rekomendasi"}`,
-          `Jumlah peserta: ${fgTeksPeserta(p.peserta)}`,
-        ],
+        judul: "Jadwal",
+        baris: jenis.sehari
+          ? [`Tanggal: ${p.berangkat ? tanggalPanjang(p.berangkat) : "Fleksibel"}`, "Durasi: 1 hari, tanpa menginap"]
+          : lama
+            ? [`Berangkat: ${tanggalPanjang(p.berangkat)}`, `Pulang: ${tanggalPanjang(lama.hari > 1 ? p.pulang : p.berangkat)}`, `Durasi: ${lama.label}`]
+            : ["Tanggal: Fleksibel"],
+      },
+      {
+        judul: "Destinasi Pilihan",
+        baris: tujuan.length || lain ? [...tujuan.map((n, i) => `${i + 1}. ${n}`), lain && `Lainnya: ${lain}`] : ["Belum memilih, mohon rekomendasi tim Nempo."],
+      },
+      {
+        judul: pakaiMenginap ? "Peserta & Penginapan" : "Peserta",
+        baris: [`Jumlah peserta: ${fgTeksPeserta(p.peserta)}`, pakaiMenginap && `Menginap di: ${menginap ?? "Bebas, mohon rekomendasi"}`],
       },
     ],
     penutup: "Mohon rekomendasi tujuan, susunan acara, dan penawaran harganya. Terima kasih.",

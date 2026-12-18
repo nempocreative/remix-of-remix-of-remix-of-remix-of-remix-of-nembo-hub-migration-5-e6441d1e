@@ -18,7 +18,7 @@ describe("paket Family Gathering City Tour", () => {
   it("menulis tujuan yang dipilih pelanggan ke pesan WhatsApp, urut seperti di halaman", () => {
     const pesan = pesanFamilyGathering({ ...dasar, tujuan: ["Sentra Kulit Sukaregang", "Situ Bagendit", "Bukan di daftar"], kegiatan: ["Malam keakraban"], tujuanLain: "Pantai Santolo" });
     expect(pesan).toContain("*FAMILY GATHERING GARUT CITY TOUR*");
-    expect(pesan).toContain("*Data Rombongan*\nJenis rombongan: Perusahaan\nNama perusahaan: PT Maju Bersama\nPenanggung jawab: Bu Rina\nKota tujuan: Garut\nBerangkat: Sabtu, 16 Januari 2027\nPulang: Minggu, 17 Januari 2027\nDurasi: 2 Hari 1 Malam\nJumlah peserta: 40 orang\nTitik jemput: Bandung");
+    expect(pesan).toContain("*Data Rombongan*\nJenis rombongan: Perusahaan\nNama perusahaan: PT Maju Bersama\nPenanggung jawab: Bu Rina\n\n*Rencana Perjalanan*\nKota tujuan: Garut\nBerangkat: Sabtu, 16 Januari 2027\nPulang: Minggu, 17 Januari 2027\nDurasi: 2 Hari 1 Malam\nJumlah peserta: 40 orang\nTitik jemput: Bandung");
     expect(pesan).toContain("*Tujuan Pilihan*\n1. Situ Bagendit\n2. Sentra Kulit Sukaregang\nTujuan lain: Pantai Santolo");
     expect(pesan).not.toContain("Bukan di daftar");
     expect(pesan).toContain("*Kegiatan Tambahan*\n- Malam keakraban");

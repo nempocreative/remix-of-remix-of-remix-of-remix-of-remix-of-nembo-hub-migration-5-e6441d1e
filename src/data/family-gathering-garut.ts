@@ -408,6 +408,11 @@ export function pesanFamilyGathering(p: FgPesanan): string {
           `Jenis rombongan: ${rombongan.label}`,
           p.instansi.trim() && `${rombongan.namaLabel.replace(" (opsional)", "")}: ${p.instansi.trim()}`,
           `Penanggung jawab: ${p.nama.trim()}`,
+        ],
+      },
+      {
+        judul: "Rencana Perjalanan",
+        baris: [
           `Kota tujuan: ${kota.nama}`,
           ...(lama
             ? [`Berangkat: ${tanggalPanjang(p.berangkat)}`, `Pulang: ${tanggalPanjang(lama.hari > 1 ? p.pulang : p.berangkat)}`, `Durasi: ${lama.label}`]

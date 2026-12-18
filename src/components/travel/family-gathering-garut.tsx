@@ -217,7 +217,7 @@ export function FamilyGatheringGarut() {
             </div>
           </fieldset>
 
-          <div className="mt-7 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+          <div className="mt-7 grid gap-6 *:min-w-0 lg:grid-cols-[1fr_1.2fr]">
             <div className="rounded-2xl bg-secondary p-4 sm:p-5">
               <FgRundown minta={{ jenis, kota: kotaId, berangkat, pulang, peserta, tujuan, kegiatan, jemput }} onButuhPeserta={() => { setKurangPeserta(true); setBukaPeserta(true); }}>
               <h3 className="font-semibold">Gambaran acara · {kota.nama} {lama ? lama.label : "(contoh 2 Hari 1 Malam)"}</h3>
@@ -237,7 +237,7 @@ export function FamilyGatheringGarut() {
                 <p className={labelClass}>Rombongan dari mana?</p>
                 <div className="grid grid-cols-2 gap-2">
                   {fg.rombongan.map((r) => { const on = jenis === r.id; return (
-                    <button key={r.id} type="button" aria-pressed={on} onClick={() => setJenis(r.id)} className={`h-11 min-w-0 rounded-full border px-2 text-sm font-bold transition ${on ? "border-brand-navy bg-brand-navy text-primary-foreground" : "border-border bg-background text-brand-navy hover:border-brand/40"}`}>{r.label}</button>
+                    <button key={r.id} type="button" aria-pressed={on} onClick={() => setJenis(r.id)} className={`h-11 min-w-0 rounded-full border px-2 text-xs font-bold leading-tight transition min-[360px]:text-[13px] sm:text-sm ${on ? "border-brand-navy bg-brand-navy text-primary-foreground" : "border-border bg-background text-brand-navy hover:border-brand/40"}`}>{r.label}</button>
                   ); })}
                 </div>
               </div>

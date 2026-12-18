@@ -1,7 +1,7 @@
 import { NEMPO_WA_URL } from "@/lib/contact";
 
 /**
- * Pilihan minat open recruitment Nempo Community — satu sumber untuk halaman
+ * Pilihan minat open recruitment Nempo Community × Kala Muda — satu sumber untuk halaman
  * Recruitment dan halaman Komunitas.
  */
 export const interestOptions = [
@@ -34,7 +34,7 @@ export const communityRules = [
   "Menjaga nama baik komunitas, menghargai karya orang lain, dan menjaga informasi pribadi anggota.",
 ] as const;
 
-/** Jenjang karir Nempo Community: naik setelah aktif minimal 6 bulan. */
+/** Jenjang karir Nempo Community × Kala Muda: naik setelah aktif minimal 6 bulan. */
 export type CareerLevel = {
   /** Urutan jenjang, dimulai dari 1. */
   step: number;
@@ -147,8 +147,8 @@ export function buildApplicationMessage(app: CommunityApplication) {
   const reason = app.reason?.trim();
 
   const lines = [
-    "*PENDAFTARAN NEMPO COMMUNITY*",
-    "Halo Nempo! Saya mau daftar Nempo Community.",
+    "*PENDAFTARAN NEMPO COMMUNITY × KALA MUDA*",
+    "Halo Nempo! Saya mau daftar Nempo Community × Kala Muda.",
     "",
     "*Data diri*",
     `Nama: ${app.full_name}`,
@@ -157,7 +157,7 @@ export function buildApplicationMessage(app: CommunityApplication) {
     ...(handle ? [`${app.social_platform || socialPlatforms[0]}: @${handle}`] : []),
     "",
     "*Pilihan*",
-    ...(app.region ? [`Wilayah Nempo Community: ${app.region}`] : []),
+    ...(app.region ? [`Wilayah Nempo Community × Kala Muda: ${app.region}`] : []),
     `Asal: ${origin}${app.origin_name ? ` — ${app.origin_name}` : ""}`,
     `Minat: ${app.interest}`,
     ...(app.hobby ? [`Hobi: ${app.hobby}`] : []),

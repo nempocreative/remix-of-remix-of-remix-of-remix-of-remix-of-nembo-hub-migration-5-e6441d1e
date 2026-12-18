@@ -12,9 +12,9 @@ export default function RecruitmentPage() {
   return (
     <Layout>
       <SEO
-        title="Recruitment — Gabung Nempo Community"
-        description="Gabung Nempo Community untuk siswa SMK, mahasiswa, dan fresh graduate. Berkarya dalam tim dan dapatkan sertifikat setelah minimal 6 bulan aktif."
-        keywords="recruitment Nempo Community, open recruitment, komunitas anak muda Jawa Barat, gabung komunitas"
+        title="Recruitment — Gabung Nempo Community × Kala Muda"
+        description="Gabung Nempo Community × Kala Muda untuk siswa SMK, mahasiswa, dan fresh graduate. Berkarya dalam tim dan dapatkan sertifikat setelah minimal 6 bulan aktif."
+        keywords="recruitment Nempo Community × Kala Muda, open recruitment, komunitas anak muda Jawa Barat, gabung komunitas"
         path="/recruitment"
       />
 
@@ -38,7 +38,7 @@ export default function RecruitmentPage() {
               Pendaftaran dibuka
             </span>
             <h1 className="mt-5 max-w-2xl text-[2.4rem] font-black leading-[1.02] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-              Gabung bareng <span className="text-[#ffd84d]">Nempo Community.</span>
+              Gabung bareng <span className="text-[#ffd84d]">Nempo Community × Kala Muda.</span>
             </h1>
             <p className="mt-4 max-w-md text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
               Isi formulir 1 menit, lalu tim kami menghubungimu lewat WhatsApp.
@@ -77,7 +77,7 @@ export default function RecruitmentPage() {
           <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62f78]">Selamat datang</p>
             <h2 className="mt-2 text-2xl font-black leading-tight tracking-[-0.035em] sm:text-3xl">
-              Hai, calon keluarga Nempo Community!
+              Hai, calon keluarga Nempo Community × Kala Muda!
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-[#62677c]">
               Kreator, fotografer, desainer, sampai anak event, semua punya tempat di sini.
@@ -85,8 +85,8 @@ export default function RecruitmentPage() {
             <NempoOrganizerVideo
               src={welcomeVideoUrl}
               poster={welcomePosterUrl}
-              label="Video selamat datang Nempo Community"
-              sectionLabel="Video selamat datang Nempo Community"
+              label="Video selamat datang Nempo Community × Kala Muda"
+              sectionLabel="Video selamat datang Nempo Community × Kala Muda"
               className="mt-6 overflow-hidden rounded-[2rem] bg-white shadow-[0_20px_50px_rgba(61,42,113,.16)] ring-1 ring-[#e5d3e6]"
             />
           </div>
@@ -99,7 +99,7 @@ export default function RecruitmentPage() {
             <h2 className="mt-2 text-2xl font-black tracking-[-0.035em] sm:text-3xl">Yang kamu dapat</h2>
             <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {[
-                { icon: CalendarHeart, t: "Terlibat di event", d: "Jadi bagian tim di acara Nempo Community.", tone: "bg-[#a62f78]" },
+                { icon: CalendarHeart, t: "Terlibat di event", d: "Jadi bagian tim di acara Nempo Community × Kala Muda.", tone: "bg-[#a62f78]" },
                 { icon: GraduationCap, t: "Belajar langsung", d: "Asah skill kreatif, konten, dan organisasi.", tone: "bg-[#6e4bb4]" },
                 { icon: Handshake, t: "Relasi baru", d: "Kenalan dengan kreator se-Jawa Barat.", tone: "bg-[#2f7fd6]" },
                 { icon: FolderOpen, t: "Portofolio nyata", d: "Pengalaman yang bisa kamu tunjukkan.", tone: "bg-[#e08a1e]" },
@@ -127,7 +127,7 @@ export default function RecruitmentPage() {
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62f78]">Langkah terakhir</p>
             <h2 className="mt-2 text-2xl font-black tracking-[-0.035em] sm:text-3xl">Formulir pendaftaran</h2>
             <p className="mt-2 mb-6 max-w-md text-sm leading-6 text-[#62677c]">
-              Cuma butuh 1 menit. Isianmu langsung dibuka di WhatsApp resmi Nempo Community.
+              Cuma butuh 1 menit. Isianmu langsung dibuka di WhatsApp resmi Nempo Community × Kala Muda.
             </p>
             <CommunityApplicationForm />
           </div>

@@ -861,7 +861,7 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
       )}
 
       {/* ── Floating CS Button (side-mounted) ── */}
-      {!minimalChrome && <div className="fixed right-0 bottom-32 md:bottom-20 z-50 flex flex-col items-end">
+      {!minimalChrome && <div className="pointer-events-none fixed right-0 bottom-32 z-50 flex flex-col items-end *:pointer-events-auto md:bottom-20">
         {/* Popup panel */}
         {csOpen && (
           <>
