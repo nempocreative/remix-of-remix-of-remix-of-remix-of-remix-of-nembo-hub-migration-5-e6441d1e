@@ -128,8 +128,8 @@ export function HomeTripBooking() {
           <button type="submit" className="flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-bold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 lg:w-auto">
             Pesan lewat WhatsApp<ArrowRight className="size-4" />
           </button>
-          <p role="status" className="text-center text-[11px] leading-4 text-muted-foreground lg:text-left lg:text-xs">
-            {lama && <span className="mr-1.5 inline-block rounded-full bg-brand-sky px-2 py-0.5 font-bold text-brand-navy">{lama.label}</span>}{jenis.ket}
+          <p role="status" className="text-center text-xs leading-4 text-muted-foreground lg:text-left">
+            {lama && <span className="inline-block rounded-full bg-brand-sky px-2 py-0.5 font-bold text-brand-navy">{lama.label}</span>}
           </p>
         </div>
       </form>
