@@ -1,0 +1,86 @@
+[
+ {
+  "capability": "code",
+  "source": "github sihurip16161/...nembo-hub-migration-5",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "media",
+  "source": "tracked files in src/assets and public",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema",
+  "source": "none: no site code reads a database",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "records",
+  "source": "none: content is embedded in code",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "auth identities",
+  "source": "none: no user accounts; Raksa pages use a shared access code",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "authorization",
+  "source": "Raksa Bumi access-code session, client tour offers by access code",
+  "outcome": "preserve",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "storage file bytes",
+  "source": "none: no buckets in source",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "ai (Family Gathering rundown, Raksa Bumi advice)",
+  "source": "@lovable.dev/ai-gateway",
+  "outcome": "preserve",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "public endpoints",
+  "source": "src/routes/api",
+  "outcome": "preserve",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "secrets",
+  "source": "none required beyond managed LOVABLE_API_KEY",
+  "outcome": "not applicable",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "cutover",
+  "source": "custom domain / old deployment",
+  "outcome": "pending",
+  "status": "pending",
+  "next_action": "owner publishes and points domain"
+ },
+ {
+  "capability": "verification",
+  "source": "build, tests, browser",
+  "outcome": "pending",
+  "status": "verified",
+  "next_action": "none"
+ }
+]

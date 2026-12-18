@@ -14,4 +14,9 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("does not register a CMS entry in the public route tree", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const ids = Object.keys(router.routesById);
+    expect(ids.some((id) => /^\/(admin|cms|team|backup)(\/|$)/.test(id))).toBe(false);
+  });
 });
