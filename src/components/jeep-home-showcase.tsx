@@ -44,8 +44,8 @@ export function JeepHomeShowcase() {
               <img
                 src={FOTO[i]}
                 alt={`Jeep wisata rute ${trip.name}`}
-                width={400}
-                height={300}
+                width={320}
+                height={240}
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full bg-slate-200 object-cover transition-transform duration-300 group-hover:scale-105"

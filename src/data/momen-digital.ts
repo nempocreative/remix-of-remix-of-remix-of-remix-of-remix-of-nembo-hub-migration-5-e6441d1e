@@ -6,7 +6,7 @@ import { grupMeta } from "@/data/momen-grup";
 import { organisasiMeta } from "@/data/momen-organisasi";
 import { eventMeta } from "@/data/momen-event";
 import { komunitasMeta } from "@/data/momen-komunitas";
-// Foto kartu beranda versi kecil (400×300) supaya cepat muncul; foto besar
+// Foto kartu beranda versi kecil (320×240) supaya cepat muncul; foto besar
 // tetap dipakai di halaman demo masing-masing.
 import thumbKelas from "@/assets/momen-digital/kelas-karikatur.webp";
 import thumbGeng from "@/assets/momen-digital/geng-karikatur.webp";

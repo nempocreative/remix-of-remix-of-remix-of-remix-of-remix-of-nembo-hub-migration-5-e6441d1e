@@ -250,3 +250,4 @@
 - [x] Foto jeep dan wisata Tour and Travel diganti karikatur dari foto aslinya (11 foto)
 - [x] Karikatur dipasang ke kartu Tour and Travel di beranda dan foto Family Gathering, menggantikan foto lama
 - [x] Sampul Momen Digital di beranda diganti karikatur seperti foto Tour and Travel
+- [x] Karikatur dibuat lebih ringan untuk koneksi seluler dan gambar yang tidak dipakai dihapus

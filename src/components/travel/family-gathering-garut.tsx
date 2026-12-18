@@ -93,7 +93,7 @@ export function FamilyGatheringGarut() {
     <>
     <section className="bg-brand-sky/40">
       <div className="relative">
-        <img src={coverUrl} alt="Rombongan keluarga berfoto di atas jeep dengan latar pegunungan" className="h-52 w-full object-cover object-[center_35%] sm:h-64 lg:h-80" fetchPriority="high" width={1280} height={960} />
+        <img src={coverUrl} alt="Rombongan keluarga berfoto di atas jeep dengan latar pegunungan" className="h-52 w-full object-cover object-[center_35%] sm:h-64 lg:h-80" fetchPriority="high" width={1200} height={900} />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/30 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 px-5 pb-12 text-primary-foreground sm:px-8 sm:pb-14">
           <div className="mx-auto max-w-6xl">

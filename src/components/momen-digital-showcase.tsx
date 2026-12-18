@@ -50,8 +50,9 @@ export function MomenDigitalShowcase() {
                 <img
                   src={m.foto}
                   alt={m.judul}
-                  width={400}
-                  height={300}
+                  width={320}
+                  height={240}
+                  loading="lazy"
                   decoding="async"
                   className="h-full w-full bg-slate-200 object-cover transition-transform duration-300 group-hover:scale-105"
                 />
