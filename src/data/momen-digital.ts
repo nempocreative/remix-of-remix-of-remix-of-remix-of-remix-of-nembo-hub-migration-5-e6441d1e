@@ -8,11 +8,11 @@ import { eventMeta } from "@/data/momen-event";
 import { komunitasMeta } from "@/data/momen-komunitas";
 // Foto kartu beranda versi kecil (400×300) supaya cepat muncul; foto besar
 // tetap dipakai di halaman demo masing-masing.
-import thumbKelas from "@/assets/momen-digital/kelas.webp";
-import thumbGeng from "@/assets/momen-digital/geng.webp";
-import thumbOrganisasi from "@/assets/momen-digital/organisasi.webp";
-import thumbEvent from "@/assets/momen-digital/event.webp";
-import thumbKomunitas from "@/assets/momen-digital/komunitas.webp";
+import thumbKelas from "@/assets/momen-digital/kelas-karikatur.webp";
+import thumbGeng from "@/assets/momen-digital/geng-karikatur.webp";
+import thumbOrganisasi from "@/assets/momen-digital/organisasi-karikatur.webp";
+import thumbEvent from "@/assets/momen-digital/event-karikatur.webp";
+import thumbKomunitas from "@/assets/momen-digital/komunitas-karikatur.webp";
 
 export type MomenDigitalItem = {
   id: string;

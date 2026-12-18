@@ -7,7 +7,7 @@ import digitalServicesHeroImage from "@/assets/home-services/web-development.jpg
 import designCreativeBannerImage from "@/assets/home-services/graphic-design.jpg";
 import weddingHeroImage from "@/assets/home-services/wedding-coordination.jpg";
 import invitationHeroImage from "@/assets/home-services/digital-invitation.jpg";
-import tourTravelHeroImage from "@/assets/home-services/tour-travel.jpg";
+import tourTravelHeroImage from "@/assets/home-services/tour-travel-karikatur.jpg";
 
 type MainMenuId = (typeof mainNavItems)[number]["id"];
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
 import { ArrowRight, BedDouble, CalendarDays, CalendarCheck, Users, ChevronLeft, ChevronRight, Building2, Bus, Camera, Check, CupSoda, Flag, Fuel, HeartPulse, MapPin, MessageCircle, Mountain, Send, Route, Ticket, Trees, Utensils, type LucideIcon } from "lucide-react";
-import coverUrl from "@/assets/family-gathering-garut.webp";
+import coverUrl from "@/assets/family-gathering-garut-karikatur.webp";
 import { hand, Reveal } from "@/components/eo-style";
 import { Button } from "@/components/ui/button";
 import { FgRundown } from "@/components/travel/fg-rundown";

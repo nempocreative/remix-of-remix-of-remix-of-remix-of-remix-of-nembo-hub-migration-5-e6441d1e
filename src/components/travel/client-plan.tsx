@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, ShoppingBag, Check, Award, X, Link2, Clapperboard, Camera, Drum, Guitar, Mic, MicVocal, Music2, Wallet, CalendarClock, ScrollText, PanelsTopLeft, Palette, FileCheck2, MessagesSquare } from "lucide-react";
-import landscapeUrl from "@/assets/tour-travel-landscape.webp";
+import landscapeUrl from "@/assets/tour-travel-landscape-karikatur.webp";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { openTravelPlan } from "@/lib/travel-plan.functions";
