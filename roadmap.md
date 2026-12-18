@@ -231,3 +231,4 @@
 - [x] 18 Des 2026: Family Gathering: tampilan dibuat seperti contoh gambar kiriman pemilik (IMG_6472, IMG_6473).
 - [x] 18 Des 2026: Family Gathering: pilihan tempat di Garut diperbanyak.
 - [x] 18 Des 2026: Family Gathering: pilihan tempat di Bandung diperbanyak.
+- [x] 18 Des 2026: Kartu pemesanan beranda dibuat ringkas dan terang supaya menyatu dengan beranda (tanpa foto latar besar).
