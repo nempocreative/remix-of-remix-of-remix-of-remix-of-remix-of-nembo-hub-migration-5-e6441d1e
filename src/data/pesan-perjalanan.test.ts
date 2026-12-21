@@ -1,7 +1,7 @@
 import { fgTujuanKota } from "./family-gathering-garut";
 import { describe, expect, it } from "vitest";
 import { kotaPerjalanan, tujuanKotaPerjalanan } from "./kota-perjalanan";
-import { jenisPerjalanan, jenisPerjalananById, kotaJeep, kotaUntukJenis, pesanPerjalanan, ruteJeep, pilihanMenginap, rapikanTujuanLain, waPerjalananUrl, type PesananPerjalanan } from "./pesan-perjalanan";
+import { jenisPerjalanan, jenisPerjalananById, kotaJeep, kotaJeepAktif, kotaUntukJenis, pesanPerjalanan, ruteJeep, pilihanMenginap, rapikanTujuanLain, waPerjalananUrl, type PesananPerjalanan } from "./pesan-perjalanan";
 
 const dasar: PesananPerjalanan = { jenis: "trip", kota: "bandung", berangkat: "2027-01-16", pulang: "2027-01-17", peserta: { dewasa: 10, anak: 2, balita: 0 }, tujuan: [], tujuanLain: "", menginap: "" };
 
@@ -29,9 +29,10 @@ describe("kartu pemesanan perjalanan di beranda", () => {
     expect(pesan).toContain("*Rute Jeep Pilihan*\n1. Gunung Guntur\n\n");
     expect(pesan).not.toContain("Menginap di:");
     expect(pesan).not.toContain("Rp");
-    const jogja = pesanPerjalanan({ ...dasar, jenis: "jeep", kota: "yogyakarta", tujuan: ["Lava Tour Merapi", "Gunung Guntur"] });
-    expect(jogja).toContain("*WISATA JEEP YOGYAKARTA*");
-    expect(jogja).toContain("*Rute Jeep Pilihan*\n1. Lava Tour Merapi\n\n");
+    // Baru Garut yang aktif: kota lain belum bisa dipesan dan jatuh ke Garut.
+    expect(kotaJeepAktif).toEqual(["garut"]);
+    expect(kotaUntukJenis("jeep", "yogyakarta")).toBe("garut");
+    expect(pesanPerjalanan({ ...dasar, jenis: "jeep", kota: "yogyakarta", tujuan: ["Lava Tour Merapi"] })).toContain("*WISATA JEEP GARUT*");
     // Kota tanpa rute jeep jatuh ke Garut.
     expect(kotaUntukJenis("jeep", "jakarta")).toBe("garut");
     expect(kotaUntukJenis("trip", "jakarta")).toBe("jakarta");

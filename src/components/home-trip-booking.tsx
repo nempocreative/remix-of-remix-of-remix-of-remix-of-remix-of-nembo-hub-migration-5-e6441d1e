@@ -5,7 +5,7 @@ import { PesertaDrawer, batasPeserta } from "@/components/travel/peserta-drawer"
 import { fgBerangkatSetelahPulang, fgLama, fgPulangSetelahBerangkat, fgTeksPeserta, fgTotalPeserta, type FgPeserta } from "@/data/family-gathering-garut";
 import { kotaPerjalanan, wilayahPerjalanan } from "@/data/kota-perjalanan";
 import { ikonSel, isiSel, kotakSel, labelSel, nilaiSel, sel } from "@/components/travel/sel-pesan";
-import { jenisPerjalanan, jenisPerjalananById, kotaJeep, kotaUntukJenis, pilihanMenginap, pilihanTujuan, rapikanTujuanLain, tujuanPerjalanan, waPerjalananUrl, type JenisPerjalanan } from "@/data/pesan-perjalanan";
+import { jenisPerjalanan, jenisPerjalananById, kotaJeep, kotaJeepAktif, kotaUntukJenis, pilihanMenginap, pilihanTujuan, rapikanTujuanLain, tujuanPerjalanan, waPerjalananUrl, type JenisPerjalanan } from "@/data/pesan-perjalanan";
 
 const ikonJenis: Record<JenisPerjalanan["id"], LucideIcon> = { "family-gathering": UsersRound, "city-tour": Bus, trip: Compass, jeep: CarFront };
 /** Kartu pemesanan perjalanan di beranda: pilih jenis, kota (daftar tarik-turun per wilayah), tanggal, dan jumlah peserta, lalu tombolnya langsung membuka WhatsApp Nempo. Tidak ada yang disimpan. */
@@ -62,7 +62,7 @@ export function HomeTripBooking() {
             <Map className={ikonSel} />
             <div className="min-w-0 flex-1"><label htmlFor="home-kota" className={labelSel}>Kota tujuan</label>
               <select id="home-kota" className={`${isiSel} cursor-pointer truncate`} value={kotaId} onChange={(e) => gantiKota(e.target.value)}>
-                {wilayahPerjalanan.filter((w) => daftarKota.some((k) => k.wilayah === w)).map((w) => <optgroup key={w} label={w}>{daftarKota.filter((k) => k.wilayah === w).map((k) => <option key={k.id} value={k.id}>{k.nama}</option>)}</optgroup>)}
+                {wilayahPerjalanan.filter((w) => daftarKota.some((k) => k.wilayah === w)).map((w) => <optgroup key={w} label={w}>{daftarKota.filter((k) => k.wilayah === w).map((k) => <option key={k.id} value={k.id} disabled={jenis.jeep && !kotaJeepAktif.includes(k.id)}>{k.nama}{jenis.jeep && !kotaJeepAktif.includes(k.id) ? " (segera)" : ""}</option>)}</optgroup>)}
               </select>
             </div>
             <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground" />

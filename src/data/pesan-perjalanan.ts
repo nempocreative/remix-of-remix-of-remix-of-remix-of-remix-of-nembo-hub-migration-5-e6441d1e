@@ -29,10 +29,12 @@ export const ruteJeep: Record<string, readonly string[]> = {
   "malang-batu": ["Sunrise Bromo", "Bromo Lautan Pasir & Bukit Teletubbies", "Jeep Tumpak Sewu", "Offroad Coban Talun Batu"],
   bali: ["Sunrise Gunung Batur", "Black Lava Kintamani", "Offroad Hutan Pinus Kintamani"],
 };
+/** Kota yang jeepnya sudah bisa dipesan; kota lain di `ruteJeep` tampil sebagai "segera" dan belum bisa dipilih. */
+export const kotaJeepAktif: readonly string[] = ["garut"];
 /** Kota yang punya rute jeep, urut seperti daftar kota. */
 export const kotaJeep = kotaPerjalanan.filter((k) => ruteJeep[k.id]);
-/** Kota untuk satu jenis perjalanan: Jeep jatuh ke Garut bila kota itu tidak punya rute jeep. */
-export const kotaUntukJenis = (jenisId: string, kotaId: string) => (jenisPerjalananById(jenisId).jeep && !ruteJeep[kotaId] ? "garut" : kotaPerjalananById(kotaId).id);
+/** Kota untuk satu jenis perjalanan: Jeep jatuh ke Garut bila jeep di kota itu belum aktif. */
+export const kotaUntukJenis = (jenisId: string, kotaId: string) => (jenisPerjalananById(jenisId).jeep && !kotaJeepAktif.includes(kotaId) ? "garut" : kotaPerjalananById(kotaId).id);
 
 /** Kota dan daftar pilihan destinasi untuk satu jenis perjalanan: Jeep memakai rute jeep kota itu, jenis lain memakai daftar wisatanya. */
 export function pilihanTujuan(jenisId: string, kotaId: string): KotaPerjalanan {
