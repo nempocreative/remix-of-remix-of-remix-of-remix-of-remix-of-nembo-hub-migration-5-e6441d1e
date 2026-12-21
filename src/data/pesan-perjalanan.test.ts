@@ -1,13 +1,13 @@
 import { fgTujuanKota } from "./family-gathering-garut";
 import { describe, expect, it } from "vitest";
 import { kotaPerjalanan, tujuanKotaPerjalanan } from "./kota-perjalanan";
-import { jenisPerjalanan, jenisPerjalananById, pesanPerjalanan, pilihanMenginap, rapikanTujuanLain, waPerjalananUrl, type PesananPerjalanan } from "./pesan-perjalanan";
+import { jenisPerjalanan, jenisPerjalananById, kotaJeep, kotaUntukJenis, pesanPerjalanan, ruteJeep, pilihanMenginap, rapikanTujuanLain, waPerjalananUrl, type PesananPerjalanan } from "./pesan-perjalanan";
 
 const dasar: PesananPerjalanan = { jenis: "trip", kota: "bandung", berangkat: "2027-01-16", pulang: "2027-01-17", peserta: { dewasa: 10, anak: 2, balita: 0 }, tujuan: [], tujuanLain: "", menginap: "" };
 
 describe("kartu pemesanan perjalanan di beranda", () => {
-  it("menawarkan Family Gathering, City Tour, dan Trip", () => {
-    expect(jenisPerjalanan.map((j) => j.label)).toEqual(["Family Gathering", "City Tour", "Trip"]);
+  it("menawarkan Family Gathering, City Tour, Trip, dan Jeep", () => {
+    expect(jenisPerjalanan.map((j) => j.label)).toEqual(["Family Gathering", "City Tour", "Trip", "Jeep"]);
     expect(jenisPerjalananById("family-gathering").minimal).toBe(2);
   });
 
@@ -17,6 +17,25 @@ describe("kartu pemesanan perjalanan di beranda", () => {
     expect(pesan).toContain("*Rencana Perjalanan*\nJenis perjalanan: Trip\nKota tujuan: Bandung\n\n*Jadwal*\nBerangkat: Sabtu, 16 Januari 2027\nPulang: Minggu, 17 Januari 2027\nDurasi: 2 Hari 1 Malam\n\n*Destinasi Pilihan*\nBelum memilih, mohon rekomendasi tim Nempo.\n\n*Peserta & Penginapan*\nJumlah peserta: 12 orang (10 dewasa, 2 anak)\nMenginap di: Bebas, mohon rekomendasi\n\nMohon");
     expect(pesan).not.toContain("Rp");
     expect(waPerjalananUrl(dasar)).toMatch(/^https:\/\/wa\.me\/6285724981356\?text=/);
+  });
+
+  it("Jeep: pilih kota dulu, sehari, minimal 3 orang, dan destinasinya rute jeep kota itu", () => {
+    expect(jenisPerjalananById("jeep")).toMatchObject({ minimal: 3, sehari: true, menginap: false });
+    expect(kotaJeep.map((k) => k.nama)).toEqual(expect.arrayContaining(["Garut", "Bandung", "Bogor", "Yogyakarta"]));
+    for (const k of kotaJeep) expect(ruteJeep[k.id]?.length).toBeGreaterThanOrEqual(3);
+    const pesan = pesanPerjalanan({ ...dasar, jenis: "jeep", kota: "garut", tujuan: ["Gunung Guntur", "Situ Bagendit"], menginap: "Hotel" });
+    expect(pesan).toContain("*WISATA JEEP GARUT*");
+    expect(pesan).toContain("Tanggal: Sabtu, 16 Januari 2027\nDurasi: 1 hari, tanpa menginap");
+    expect(pesan).toContain("*Rute Jeep Pilihan*\n1. Gunung Guntur\n\n");
+    expect(pesan).not.toContain("Menginap di:");
+    expect(pesan).not.toContain("Rp");
+    const jogja = pesanPerjalanan({ ...dasar, jenis: "jeep", kota: "yogyakarta", tujuan: ["Lava Tour Merapi", "Gunung Guntur"] });
+    expect(jogja).toContain("*WISATA JEEP YOGYAKARTA*");
+    expect(jogja).toContain("*Rute Jeep Pilihan*\n1. Lava Tour Merapi\n\n");
+    // Kota tanpa rute jeep jatuh ke Garut.
+    expect(kotaUntukJenis("jeep", "jakarta")).toBe("garut");
+    expect(kotaUntukJenis("trip", "jakarta")).toBe("jakarta");
+    expect(pesanPerjalanan({ ...dasar, jenis: "jeep", kota: "jakarta" })).toContain("Kota tujuan: Garut\n");
   });
 
   it("menulis tanggal fleksibel bila tanggal belum dipilih", () => {

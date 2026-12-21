@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Bus, CalendarCheck, CalendarDays, BedDouble, Check, ChevronDown, ChevronRight, Compass, Map, MapPin, Users, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowRight, Bus, CalendarCheck, CarFront, CalendarDays, BedDouble, Check, ChevronDown, ChevronRight, Compass, Map, MapPin, Users, UsersRound, type LucideIcon } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { PesertaDrawer, batasPeserta } from "@/components/travel/peserta-drawer";
 import { fgBerangkatSetelahPulang, fgLama, fgPulangSetelahBerangkat, fgTeksPeserta, fgTotalPeserta, type FgPeserta } from "@/data/family-gathering-garut";
-import { kotaPerjalanan, kotaPerjalananById, wilayahPerjalanan } from "@/data/kota-perjalanan";
+import { kotaPerjalanan, wilayahPerjalanan } from "@/data/kota-perjalanan";
 import { ikonSel, isiSel, kotakSel, labelSel, nilaiSel, sel } from "@/components/travel/sel-pesan";
-import { jenisPerjalanan, jenisPerjalananById, pilihanMenginap, rapikanTujuanLain, tujuanPerjalanan, waPerjalananUrl, type JenisPerjalanan } from "@/data/pesan-perjalanan";
+import { jenisPerjalanan, jenisPerjalananById, kotaJeep, kotaUntukJenis, pilihanMenginap, pilihanTujuan, rapikanTujuanLain, tujuanPerjalanan, waPerjalananUrl, type JenisPerjalanan } from "@/data/pesan-perjalanan";
 
-const ikonJenis: Record<JenisPerjalanan["id"], LucideIcon> = { "family-gathering": UsersRound, "city-tour": Bus, trip: Compass };
+const ikonJenis: Record<JenisPerjalanan["id"], LucideIcon> = { "family-gathering": UsersRound, "city-tour": Bus, trip: Compass, jeep: CarFront };
 /** Kartu pemesanan perjalanan di beranda: pilih jenis, kota (daftar tarik-turun per wilayah), tanggal, dan jumlah peserta, lalu tombolnya langsung membuka WhatsApp Nempo. Tidak ada yang disimpan. */
 export function HomeTripBooking() {
   const [jenisId, setJenisId] = useState<JenisPerjalanan["id"]>("family-gathering");
@@ -23,9 +23,13 @@ export function HomeTripBooking() {
   const [kurang, setKurang] = useState(false);
   const jenis = jenisPerjalananById(jenisId);
   const total = fgTotalPeserta(peserta);
-  const kota = kotaPerjalananById(kotaId);
+  const kota = pilihanTujuan(jenisId, kotaId);
+  // Rute jeep dan destinasi kota adalah daftar yang berbeda: pindah dari atau ke Jeep mengosongkan pilihan.
+  const gantiJenis = (id: JenisPerjalanan["id"]) => { if (jenisPerjalananById(id).jeep !== jenis.jeep) { setTujuan([]); setTujuanLain(""); setKotaId(kotaUntukJenis(id, kotaId)); } setJenisId(id); setKurang(false); };
+  const daftarKota = jenis.jeep ? kotaJeep : kotaPerjalanan;
+  const sebutTujuan = jenis.jeep ? "Rute jeep" : "Destinasi";
   const gantiKota = (id: string) => { if (id !== kotaId) { setKotaId(id); setTujuan([]); setTujuanLain(""); } };
-  const teksTujuan = tujuanPerjalanan({ kota: kotaId, tujuan, tujuanLain }).join(", ");
+  const teksTujuan = tujuanPerjalanan({ jenis: jenisId, kota: kotaId, tujuan, tujuanLain }).join(", ");
   const centang = (nama: string) => setTujuan((t) => (t.includes(nama) ? t.filter((n) => n !== nama) : [...t, nama]));
   const lama = jenis.sehari ? null : fgLama(berangkat, pulang);
   const aturPeserta = (id: keyof FgPeserta, n: number) => { setKurang(false); setPeserta((p) => ({ ...p, [id]: batasPeserta(n) })); };
@@ -46,8 +50,8 @@ export function HomeTripBooking() {
         <div className="flex">
           <div role="group" aria-label="Jenis perjalanan" className="flex min-w-0 flex-1 gap-1 rounded-full bg-brand-sky p-1 lg:flex-none">
             {jenisPerjalanan.map((j) => { const Ikon = ikonJenis[j.id]; const on = j.id === jenisId; return (
-              <button type="button" key={j.id} aria-pressed={on} onClick={() => { setJenisId(j.id); setKurang(false); }} className={`flex h-9 min-w-0 flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-xs min-[400px]:px-3 font-bold transition-colors sm:px-4 sm:text-sm ${on ? "bg-brand text-primary-foreground shadow-sm" : "text-brand-navy hover:bg-card"}`}>
-                <Ikon className="hidden size-4 shrink-0 min-[400px]:block" strokeWidth={2} />{j.label}
+              <button type="button" key={j.id} aria-pressed={on} onClick={() => gantiJenis(j.id)} className={`flex h-9 min-w-0 flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1.5 text-[11px] font-bold min-[360px]:px-2 min-[360px]:text-xs min-[520px]:px-3 transition-colors sm:px-4 sm:text-sm ${on ? "bg-brand text-primary-foreground shadow-sm" : "text-brand-navy hover:bg-card"}`}>
+                <Ikon className="hidden size-4 shrink-0 min-[520px]:block" strokeWidth={2} />{j.label}
               </button>
             ); })}
           </div>
@@ -58,20 +62,20 @@ export function HomeTripBooking() {
             <Map className={ikonSel} />
             <div className="min-w-0 flex-1"><label htmlFor="home-kota" className={labelSel}>Kota tujuan</label>
               <select id="home-kota" className={`${isiSel} cursor-pointer truncate`} value={kotaId} onChange={(e) => gantiKota(e.target.value)}>
-                {wilayahPerjalanan.map((w) => <optgroup key={w} label={w}>{kotaPerjalanan.filter((k) => k.wilayah === w).map((k) => <option key={k.id} value={k.id}>{k.nama}</option>)}</optgroup>)}
+                {wilayahPerjalanan.filter((w) => daftarKota.some((k) => k.wilayah === w)).map((w) => <optgroup key={w} label={w}>{daftarKota.filter((k) => k.wilayah === w).map((k) => <option key={k.id} value={k.id}>{k.nama}</option>)}</optgroup>)}
               </select>
             </div>
             <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground" />
           </div>
           <Popover open={bukaTujuan} onOpenChange={setBukaTujuan}>
             <PopoverTrigger asChild>
-              <button type="button" aria-label={`Destinasi di ${kota.nama}: ${teksTujuan || "belum dipilih"}`} className={`${sel} col-span-2 hover:bg-brand-sky lg:flex-[2]`}>
+              <button type="button" aria-label={`${sebutTujuan} di ${kota.nama}: ${teksTujuan || "belum dipilih"}`} className={`${sel} col-span-2 hover:bg-brand-sky lg:flex-[2]`}>
                 <MapPin className={ikonSel} />
-                <span className="min-w-0 flex-1"><span className={labelSel}>Destinasi di {kota.nama}{tujuan.length > 1 ? ` (${tujuan.length} dipilih)` : ""}</span><span className={`${nilaiSel} ${teksTujuan ? "font-bold text-foreground" : "text-muted-foreground"}`}>{teksTujuan || "Belum tahu, minta rekomendasi"}</span></span>
+                <span className="min-w-0 flex-1"><span className={labelSel}>{sebutTujuan} di {kota.nama}{tujuan.length > 1 ? ` (${tujuan.length} dipilih)` : ""}</span><span className={`${nilaiSel} ${teksTujuan ? "font-bold text-foreground" : "text-muted-foreground"}`}>{teksTujuan || "Belum tahu, minta rekomendasi"}</span></span>
                 <ChevronDown aria-hidden className={`size-4 shrink-0 text-muted-foreground transition-transform ${bukaTujuan ? "rotate-180" : ""}`} />
               </button>
             </PopoverTrigger>
-            <PopoverContent align="start" collisionPadding={12} aria-label={`Pilih destinasi di ${kota.nama}`} className="flex max-h-[min(26rem,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) min-w-64 flex-col overflow-hidden rounded-2xl border-border bg-card p-0 text-foreground shadow-xl">
+            <PopoverContent align="start" collisionPadding={12} aria-label={`Pilih ${sebutTujuan.toLowerCase()} di ${kota.nama}`} className="flex max-h-[min(26rem,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) min-w-64 flex-col overflow-hidden rounded-2xl border-border bg-card p-0 text-foreground shadow-xl">
               <p className="border-b border-border px-4 py-2.5 text-xs text-muted-foreground">Boleh pilih lebih dari satu.</p>
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-1">
                 {kota.kelompok.map((g) => (
